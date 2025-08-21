@@ -10,24 +10,6 @@ import {
 import React from "react";
 import { sampleData } from "@/constants/index";
 
-interface row {
-  id: string;
-  name: string;
-  description: string;
-  timeAgo: string;
-  chartnumber: number[];
-  runtime: string;
-  executions: number;
-  executionLimit: number;
-  executionChange: number;
-  executionProper: number;
-  executionFailed: number;
-  counts: number;
-  countsChange: number;
-  memory: string;
-  status: "active" | "issue" | "error";
-}
-
 const UserDashboard = () => {
   return (
     <div className="h-screen w-full bg-background font-poppins text-foreground">

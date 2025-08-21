@@ -1,13 +1,29 @@
-import { Search, Bell, ChevronDown, BellRing } from "lucide-react"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import Image from "next/image"
+"use client";
+
+import { Search, Bell, ChevronDown, BellRing } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import Image from "next/image";
+import {
+  useAppKit,
+  useAppKitAccount,
+  useDisconnect,
+} from "@reown/appkit/react";
 
 export function Header() {
+  const { address } = useAppKitAccount();
+  const { open } = useAppKit();
+
   const user = {
     name: "Ignation",
   };
+
+  const dis = async () => {
+    const { disconnect } = await useDisconnect();
+    await disconnect();
+  };
+
   return (
     <header className="border-border bg-background px-6 py-4 h-16">
       <div className="flex items-center justify-between">
@@ -20,9 +36,7 @@ export function Header() {
             height={25}
             className="rounded-full"
           />
-          <span className="text-xl font-semibold text-white">
-            Axicov
-          </span>
+          <span className="text-xl font-semibold text-white">Axicov</span>
         </div>
 
         {/* Search */}
@@ -41,10 +55,12 @@ export function Header() {
               <Avatar className="w-6 h-6">
                 <AvatarImage src="/placeholder-user.jpg" />
                 <AvatarFallback className="bg-purple-500 text-white text-xs">
-                  IG
+                  Ig
                 </AvatarFallback>
               </Avatar>
-              <span className="text-sm font-semibold">{user.name}</span>
+              <span className="text-sm font-semibold">
+                {address?.slice(2, 7)}
+              </span>
             </div>
             <ChevronDown className="w-4 h-4" />
           </div>
@@ -53,11 +69,12 @@ export function Header() {
             variant="ghost"
             size="icon"
             className="bg-[#202020] text-gray-400 hover:bg-[#313131] border h-8 w-8"
+            onClick={dis}
           >
             <BellRing className="w-4 h-4" />
           </Button>
         </div>
       </div>
     </header>
-  )
+  );
 }
