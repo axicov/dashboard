@@ -23,14 +23,16 @@ export default function WalletStep() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (
-      sessionStorage.getItem("message") &&
-      sessionStorage.getItem("signature") &&
-      address
-    ) {
-      router.push("/");
+    if (typeof window !== "undefined") {
+      if (
+        sessionStorage.getItem("message") &&
+        sessionStorage.getItem("signature") &&
+        address
+      ) {
+        router.push("/");
+      }
     }
-  }, [address, sessionStorage]);
+  }, [address]);
 
   const handleLoginSign = async () => {
     try {
