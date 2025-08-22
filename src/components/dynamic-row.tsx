@@ -43,7 +43,7 @@ export function DynamicRow({ data, onDelete }: DynamicRowProps) {
   };
 
   return (
-    <div className="grid grid-cols-9 gap-4 p-4 border-b">
+    <div className="grid backdrop-blur-3xl grid-cols-9 gap-4 p-4 border-b">
       {/* First column - Name, Description, Time (spans 2 rows conceptually) */}
       <div className="col-span-2 flex flex-col gap-1">
         <div className="font-semibold text-white">{data.name}</div>
@@ -115,7 +115,7 @@ interface DynamicRowListProps {
 
 export function DynamicRowList({ rows, onDeleteRow }: DynamicRowListProps) {
   return (
-    <div className="border rounded-lg overflow-hidden">
+    <div className="border backdrop-blur-3xl rounded-lg overflow-hidden">
       {/* Header */}
       <div className="grid h-10 grid-cols-9 py-2 px-4 border-b bg-[#29292961] backdrop-blur-xl">
         <span className="text-xs font-medium flex items-center px-4 col-span-3">

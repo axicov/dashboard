@@ -86,6 +86,11 @@ export const RegisterProvider: React.FC<RegisterProviderProps> = ({
 
   useEffect(() => {
     if (typeof window !== "undefined") {
+      // Don't redirect if wallet is still connecting/reconnecting
+      if (status === "connecting" || status === "reconnecting") {
+        return;
+      }
+
       if (
         !sessionStorage.getItem("message") ||
         !sessionStorage.getItem("signature") ||
@@ -94,7 +99,7 @@ export const RegisterProvider: React.FC<RegisterProviderProps> = ({
         router.push("/auth");
       }
     }
-  }, [address]);
+  }, [address, status]);
 
   useEffect(() => {
     if (!address && status !== "connecting" && status !== "reconnecting") {

@@ -13,7 +13,7 @@ export default function ChartData({ data }: ChartAreaGradientProps) {
     data: value,
   }));
   return (
-    <Card className="w-50 !p-0 h-10 bg-transparent border-none">
+    <Card className="w-50 !p-0 min-h-20 bg-transparent !shadow-none border-none">
       <CardContent className="h-full">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={chartData}>

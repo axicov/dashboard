@@ -43,6 +43,8 @@
   --radius-xl: calc(var(--radius) + 4px);
   --font-poppins: var(--font-poppins);
   --font-inter: var(--font-inter);
+  --color-table: oklch(0.2232 0.0016 17.27);
+  --color-table-head: hsl(0, 0%, 16%);
 }
 
 :root {

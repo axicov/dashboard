@@ -17,17 +17,21 @@ export function Header() {
   return (
     <header className="max-w-screen w-screen border-b flex items-center justify-center py-2">
       <div className="flex items-center justify-center w-full">
-        <div className="flex items-center px-5 w-[80vw] justify-between">
+        <div className="flex items-center px-5 max-w-[1440px] w-full justify-between">
           {/* Logo */}
-          <div className="flex items-center gap-2.5">
-            <Image
-              src={"/logo.svg"}
-              alt="Logo"
-              width={25}
-              height={25}
-              className="rounded-full"
-            />
-            <span className="text-xl font-semibold text-white">Axicov</span>
+          <div className="flex items-center gap-4">
+            <Link href={"/"}>
+              <div className="flex items-center gap-2.5">
+                <Image
+                  src={"/logo.svg"}
+                  alt="Logo"
+                  width={25}
+                  height={25}
+                  className="rounded-full"
+                />
+                <span className="text-xl font-semibold text-white">Axicov</span>
+              </div>
+            </Link>
           </div>
 
           {/* Search */}
@@ -42,8 +46,6 @@ export function Header() {
           </div> */}
             {/* Profile */}
 
-            <appkit-account-button />
-
             {/* Notification */}
             {/* <Button
             variant="ghost"
@@ -55,19 +57,15 @@ export function Header() {
           </Button> */}
             <Button
               asChild
-              className="flex items-center text-white border-2 border-red-900 justify-center gap-3 px-4 p-2 rounded-lg"
-              style={{
-                background:
-                  "linear-gradient(360deg, #BC113B -57.81%, rgba(86, 8, 27, 0) 100%)",
-              }}
+              className="flex bg-primary/30 items-center text-white justify-center gap-3 px-6 rounded-full"
             >
-              <Link href={"/api-key"}>
+              <Link href={"/api"}>
                 <>
-                  <KeyRound className="text-white h-4 aspect-square" />
-                  <p>Create Api Key</p>
+                  <p>Api Keys</p>
                 </>
               </Link>
             </Button>
+            <appkit-account-button />
           </div>
         </div>
       </div>
