@@ -1,5 +1,5 @@
 import { DynamicRowList } from "@/components/dynamic-row";
-import { Header } from "@/components/header";
+import { Header } from "@/components/common/header";
 import { Button } from "@/components/ui/button";
 import {
   ArrowUpWideNarrow,
@@ -12,9 +12,8 @@ import { sampleData } from "@/constants/index";
 
 const UserDashboard = () => {
   return (
-    <div className="h-screen w-full bg-background font-poppins text-foreground">
-      <Header />
-      <div className="flex items-center justify-between px-5 py-3">
+    <div className="h-auto w-full bg-background font-poppins text-foreground px-6">
+      <div className="flex items-center justify-between py-3">
         <h1 className="text-sm font-semibold text-white/90">
           Deployed AI Models
         </h1>
@@ -33,23 +32,9 @@ const UserDashboard = () => {
           >
             <SlidersHorizontal className="w-4 h-4" />
           </Button>
-          <Button
-            className="text-white aspect-[73/16] flex gap-2"
-            style={{
-              backgroundImage: "url('/apiButtom.svg')",
-              backgroundColor: "transparent",
-              backgroundSize: "cover",
-              backgroundPosition: "center center",
-            }}
-          >
-            <KeyRound className="w-3 h-3" />
-            <span className="font-inter text-xs font-medium">
-              Create API Key
-            </span>
-          </Button>
         </div>
       </div>
-      <div className="mx-4 mb-4 border rounded-2xl overflow-hidden bg-transparent max-h-[calc(100vh-5rem)] backdrop-blur-xs relative">
+      <div className="mb-4 border rounded-2xl overflow-hidden bg-transparent max-h-[calc(100vh-5rem)] backdrop-blur-xs relative">
         <div className="absolute inset-0 bg-gradient-to-b w-40 rounded-full aspect-[1/2] from-[#FD356EA0] to-[#BC113BA0] -z-10 top-6/12 left-6/12 -translate-x-6/12 -translate-y-6/12 blur-3xl" />
         <DynamicRowList
           rows={sampleData}

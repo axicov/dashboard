@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import { TrendingUp } from "lucide-react"
-import { Area, AreaChart } from "recharts"
+import { TrendingUp } from "lucide-react";
+import { Area, AreaChart } from "recharts";
 
 import {
   Card,
@@ -10,31 +10,26 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
-import {
-  ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "@/components/ui/chart"
+} from "@/components/ui/card";
+import { ChartConfig, ChartContainer } from "@/components/ui/chart";
 
-export const description = "An area chart with gradient fill"
+export const description = "An area chart with gradient fill";
 
 const chartConfig = {
   Data: {
     label: "Uptime",
     color: "#2EE3AC",
   },
-} satisfies ChartConfig
+} satisfies ChartConfig;
 
 interface ChartAreaGradientProps {
-  data: number[]
+  data: number[];
 }
 
 export function ChartAreaGradient({ data }: ChartAreaGradientProps) {
   const chartData = data.map((value, index) => ({
     x: index,
-    data: value
+    data: value,
   }));
   return (
     <Card>
@@ -50,16 +45,8 @@ export function ChartAreaGradient({ data }: ChartAreaGradientProps) {
           >
             <defs>
               <linearGradient id="fillData" x1="0" y1="0" x2="0" y2="1">
-                <stop
-                  offset="5%"
-                  stopColor="#2EE3AC"
-                  stopOpacity={0.8}
-                />
-                <stop
-                  offset="95%"
-                  stopColor="#2EE3AC"
-                  stopOpacity={0.1}
-                />
+                <stop offset="5%" stopColor="#2EE3AC" stopOpacity={0.8} />
+                <stop offset="95%" stopColor="#2EE3AC" stopOpacity={0.1} />
               </linearGradient>
             </defs>
             <Area
@@ -73,5 +60,5 @@ export function ChartAreaGradient({ data }: ChartAreaGradientProps) {
         </ChartContainer>
       </CardContent>
     </Card>
-  )
+  );
 }

@@ -8,7 +8,6 @@ export type CompletionResult = {
 };
 
 export interface RegisterData {
-  walletAddress: string;
   email: string;
 }
 
@@ -18,13 +17,11 @@ export interface RegisterState extends RegisterData {
 }
 
 export interface RegisterContextType extends RegisterState {
-  // Actions
-  setWalletAddress: (address: string) => void;
   setEmail: (email: string) => void;
   setCompletionResult: (result: CompletionResult | null) => void;
   goToNextStep: () => void;
   goToPreviousStep: () => void;
   goToStep: (step: RegisterStep) => void;
   completeRegister: (email: string) => Promise<void>;
-  resetRegister: () => void;
+  logoutUser: () => Promise<void>;
 }

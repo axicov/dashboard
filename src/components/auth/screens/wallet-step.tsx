@@ -13,7 +13,7 @@ import axios from "axios";
 import { API_URL } from "@/constants";
 
 export default function WalletStep() {
-  const { setWalletAddress, goToStep, setCompletionResult } = useAuthContext();
+  const { setCompletionResult } = useAuthContext();
   const { open } = useAppKit();
   const { isConnected, address, status } = useAppKitAccount();
   const { signMessageAsync } = useSignMessage();
@@ -30,7 +30,7 @@ export default function WalletStep() {
     ) {
       router.push("/");
     }
-  }, [address]);
+  }, [address, sessionStorage]);
 
   const handleLoginSign = async () => {
     try {
@@ -42,11 +42,14 @@ export default function WalletStep() {
         account: address as Address,
       });
 
+      console.log(sig);
+
       const { data } = await axios.post(`${API_URL}/developers`, {
         wallet: address,
         signature: sig,
         message,
         timestamp: timestamp,
+        login: true,
       });
 
       console.log(data);

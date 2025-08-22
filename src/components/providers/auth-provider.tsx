@@ -35,7 +35,6 @@ export const RegisterProvider: React.FC<RegisterProviderProps> = ({
   children,
 }) => {
   const [currentStep, setCurrentStep] = useState<RegisterStep>("wallet");
-  const [walletAddress, setWalletAddress] = useState("");
   const [completionResult, setCompletionResult] =
     useState<CompletionResult | null>(null);
 
@@ -75,10 +74,14 @@ export const RegisterProvider: React.FC<RegisterProviderProps> = ({
     setCurrentStep("complete");
   };
 
-  const resetRegister = () => {
-    setCurrentStep("wallet");
-    setWalletAddress("");
-    setCompletionResult(null);
+  const logoutUser = async () => {
+    const { disconnect } = await useDisconnect();
+    await disconnect();
+
+    sessionStorage.removeItem("message");
+    sessionStorage.removeItem("signature");
+
+    router.push("/auth");
   };
 
   useEffect(() => {
@@ -94,7 +97,7 @@ export const RegisterProvider: React.FC<RegisterProviderProps> = ({
   }, [address]);
 
   useEffect(() => {
-    if (typeof window !== "undefined" && !address) {
+    if (!address && status !== "connecting" && status !== "reconnecting") {
       sessionStorage.removeItem("message");
       sessionStorage.removeItem("signature");
     }
@@ -119,19 +122,18 @@ export const RegisterProvider: React.FC<RegisterProviderProps> = ({
   const value: RegisterContextType = {
     // State
     currentStep,
-    walletAddress,
     email: "", // Keeping for compatibility but not used
     completionResult,
 
     // Actions
-    setWalletAddress,
+
     setEmail: () => {}, // No-op function for compatibility
     setCompletionResult,
     goToNextStep,
     goToPreviousStep,
     goToStep,
     completeRegister,
-    resetRegister,
+    logoutUser,
   };
 
   return (
