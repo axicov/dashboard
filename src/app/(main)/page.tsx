@@ -45,8 +45,12 @@ const DevWorkflows = () => {
           setWorkflowData(data.data.workflows);
         }
       }
-    } catch (err) {
+    } catch (err: any) {
       console.log(err);
+      if (err.response?.status === 401) {
+        console.log("Unauthorized access");
+        await logoutUser();
+      }
     } finally {
       setLoading(false);
       hideDialog();

@@ -123,7 +123,10 @@ function ModelTable({
                         },
                         content: (
                           <DialogForm
-                            initialData={{ name: data.name, description: data.description }}
+                            initialData={{
+                              name: data.name,
+                              description: data.description,
+                            }}
                           />
                         ),
                       })
@@ -153,14 +156,14 @@ const DialogForm = forwardRef<
   }));
 
   return (
-    <form>
+    <form onSubmit={(e) => e.preventDefault()}>
       <div className="grid gap-3 mb-3">
         <Label>Title</Label>
         <Input
           value={formData.name}
           placeholder="Title"
           onChange={(e) =>
-            setFormData(prev => ({ ...prev, name: e.target.value }))
+            setFormData((prev) => ({ ...prev, name: e.target.value }))
           }
         />
       </div>
@@ -170,7 +173,7 @@ const DialogForm = forwardRef<
           placeholder="Description"
           value={formData.description}
           onChange={(e) =>
-            setFormData(prev => ({ ...prev, description: e.target.value }))
+            setFormData((prev) => ({ ...prev, description: e.target.value }))
           }
         />
       </div>
@@ -178,6 +181,6 @@ const DialogForm = forwardRef<
   );
 });
 
-DialogForm.displayName = 'DialogForm';
+DialogForm.displayName = "DialogForm";
 
 export default ModelTable;
