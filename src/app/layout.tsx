@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Poppins } from "next/font/google";
 import { ThemeProvider } from "@/components/providers/theme-provider";
-import { RegisterProvider } from "@/components/providers/auth-provider";
+import { AuthProvider } from "@/components/providers/auth-provider";
 import WalletProvider from "@/components/providers/wallet-provider";
 import { headers } from "next/headers";
 
@@ -42,11 +42,11 @@ export default async function RootLayout({
           disableTransitionOnChange
         >
           <WalletProvider cookies={cookie}>
-            <RegisterProvider>
+            <AuthProvider>
               <div className="flex items-center max-w-screen overflow-x-hidden justify-center">
                 {children}
               </div>
-            </RegisterProvider>
+            </AuthProvider>
           </WalletProvider>
         </ThemeProvider>
       </body>

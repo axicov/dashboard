@@ -9,8 +9,7 @@ import { useAppKitAccount } from "@reown/appkit/react";
 import { useAuthContext } from "@/components/providers/auth-provider";
 import { useDialog } from "@/components/providers/dialog-provider";
 import { useUI } from "@/components/providers/ui-provider";
-import axios from "axios";
-import { API_URL } from "@/constants";
+import api from "@/utils/api";
 
 import { useSignMessage } from "wagmi";
 import { Address, UserRejectedRequestError } from "viem";
@@ -37,7 +36,7 @@ const ApiKeys = () => {
       });
 
       if (signature) {
-        const { data } = await axios.post(`${API_URL}/developers/api-keys`, {
+        const { data } = await api.post(`/developers/api-keys`, {
           wallet: address,
           signature,
           message,
@@ -66,7 +65,7 @@ const ApiKeys = () => {
       const sig = sessionStorage.getItem("signature");
 
       if (sig && address) {
-        const { data } = await axios.get(`${API_URL}/developers/api-keys`, {
+        const { data } = await api.get(`/developers/api-keys`, {
           headers: {
             "X-Auth-Signature": sig,
             "X-User-Role": "developer",
@@ -99,17 +98,14 @@ const ApiKeys = () => {
         account: address as Address,
       });
 
-      const { data } = await axios.delete(
-        `${API_URL}/developers/api-keys/${id}`,
-        {
-          data: {
-            wallet: address,
-            signature,
-            message,
-            timestamp,
-          },
-        }
-      );
+      const { data } = await api.delete(`/developers/api-keys/${id}`, {
+        data: {
+          wallet: address,
+          signature,
+          message,
+          timestamp,
+        },
+      });
 
       if (data.success) {
         await fetchApiKeys();

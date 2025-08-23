@@ -9,8 +9,7 @@ import { useAppKit, useAppKitAccount } from "@reown/appkit/react";
 import CtaButton from "@/components/common/cta-btn";
 import { Address } from "viem";
 import { useRouter } from "next/navigation";
-import axios from "axios";
-import { API_URL } from "@/constants";
+import api from "@/utils/api";
 
 export default function WalletStep() {
   const { setCompletionResult } = useAuthContext();
@@ -46,7 +45,7 @@ export default function WalletStep() {
 
       console.log(sig);
 
-      const { data } = await axios.post(`${API_URL}/developers`, {
+      const { data } = await api.post(`/developers`, {
         wallet: address,
         signature: sig,
         message,
@@ -59,6 +58,10 @@ export default function WalletStep() {
       if (data.success) {
         sessionStorage.setItem("message", message);
         sessionStorage.setItem("signature", sig);
+        
+        // Dispatch auth refresh event for immediate UI updates
+        window.dispatchEvent(new CustomEvent('auth:refresh'));
+        
         setCompletionResult({
           message: "You have logged in successfully",
           status: "success",

@@ -6,39 +6,47 @@ import React, {
   useState,
   ReactNode,
   useEffect,
+  useCallback,
 } from "react";
 import {
-  RegisterContextType,
+  AuthContextType,
   RegisterStep,
   CompletionResult,
+  AuthState,
 } from "@/types/register";
 import { useAppKitAccount, useDisconnect } from "@reown/appkit/react";
 import { useRouter } from "next/navigation";
 
-const RegisterContext = createContext<RegisterContextType | undefined>(
-  undefined
-);
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const useAuthContext = () => {
-  const context = useContext(RegisterContext);
+  const context = useContext(AuthContext);
   if (!context) {
-    throw new Error("useAuthContext must be used within an RegisterProvider");
+    throw new Error("useAuthContext must be used within an AuthProvider");
   }
   return context;
 };
 
-interface RegisterProviderProps {
+interface AuthProviderProps {
   children: ReactNode;
 }
 
-export const RegisterProvider: React.FC<RegisterProviderProps> = ({
-  children,
-}) => {
+export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [currentStep, setCurrentStep] = useState<RegisterStep>("wallet");
   const [completionResult, setCompletionResult] =
     useState<CompletionResult | null>(null);
+  
+  // Centralized auth state
+  const [authState, setAuthState] = useState<AuthState>({
+    isAuthenticated: false,
+    isLoading: true,
+    isAuthenticating: false,
+    token: null,
+    user: null,
+  });
 
   const { address, status } = useAppKitAccount();
+  const { disconnect } = useDisconnect();
   const router = useRouter();
 
   const goToNextStep = () => {
@@ -74,64 +82,121 @@ export const RegisterProvider: React.FC<RegisterProviderProps> = ({
     setCurrentStep("complete");
   };
 
-  const logoutUser = async () => {
-    const { disconnect } = await useDisconnect();
-    await disconnect();
+  // Centralized auth state updater
+  const updateAuthState = useCallback((newState: Partial<AuthState>) => {
+    setAuthState(prev => ({ ...prev, ...newState }));
+  }, []);
 
-    sessionStorage.removeItem("message");
-    sessionStorage.removeItem("signature");
+  // Single source of truth for auth checking
+  const checkAuthStatus = useCallback(() => {
+    const signature = sessionStorage.getItem("signature");
+    const message = sessionStorage.getItem("message");
+    
+    const isValid = !!(signature && message && address);
+    
+    updateAuthState({
+      isAuthenticated: isValid,
+      isLoading: false,
+      token: signature,
+      user: isValid ? { address, signature } : null,
+    });
 
-    router.push("/auth");
-  };
-
-  useEffect(() => {
+    // Handle redirects based on auth state
     if (typeof window !== "undefined") {
-      // Don't redirect if wallet is still connecting/reconnecting
-      if (status === "connecting" || status === "reconnecting") {
-        return;
-      }
-
-      if (
-        !sessionStorage.getItem("message") ||
-        !sessionStorage.getItem("signature") ||
-        !address
-      ) {
+      if (isValid && window.location.pathname === "/auth") {
+        router.push("/");
+      } else if (!isValid && window.location.pathname !== "/auth" && status === "disconnected") {
         router.push("/auth");
       }
     }
-  }, [address, status]);
+  }, [address, status, router, updateAuthState]);
 
-  useEffect(() => {
-    if (!address && status !== "connecting" && status !== "reconnecting") {
+  // Enhanced logout with event dispatch
+  const logoutUser = useCallback(async () => {
+    try {
+      updateAuthState({ isAuthenticating: true });
+      
+      await disconnect();
       sessionStorage.removeItem("message");
       sessionStorage.removeItem("signature");
+      
+      // Dispatch logout event for cross-component communication
+      window.dispatchEvent(new CustomEvent('auth:logout'));
+      
+    } catch (error) {
+      console.error("Logout error:", error);
+      // Force cleanup even if disconnect fails
+      sessionStorage.removeItem("message");
+      sessionStorage.removeItem("signature");
+      window.location.href = "/auth";
+    } finally {
+      updateAuthState({ isAuthenticating: false });
     }
-  }, [address]);
+  }, [disconnect, updateAuthState]);
 
+  // Check auth on mount and when dependencies change
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      if (
-        sessionStorage.getItem("message") &&
-        sessionStorage.getItem("signature") &&
-        address &&
-        window.location.pathname === "/auth"
-      ) {
-        router.push("/");
-      }
+    if (status !== undefined) {
+      checkAuthStatus();
     }
-  }, [
-    typeof window !== "undefined" ? sessionStorage.getItem("message") : null,
-    typeof window !== "undefined" ? sessionStorage.getItem("signature") : null,
-  ]);
+  }, [checkAuthStatus, status]);
 
-  const value: RegisterContextType = {
-    // State
+  // Event-driven auth communication
+  useEffect(() => {
+    const handleAuthRefresh = () => checkAuthStatus();
+    const handleAuthLogout = () => {
+      updateAuthState({ 
+        isAuthenticated: false, 
+        isLoading: false, 
+        isAuthenticating: false,
+        token: null, 
+        user: null 
+      });
+      router.push("/auth");
+    };
+
+    // Listen for custom auth events
+    window.addEventListener('auth:refresh', handleAuthRefresh);
+    window.addEventListener('auth:logout', handleAuthLogout);
+    
+    // Listen for storage changes (works across tabs)
+    window.addEventListener('storage', handleAuthRefresh);
+
+    return () => {
+      window.removeEventListener('auth:refresh', handleAuthRefresh);
+      window.removeEventListener('auth:logout', handleAuthLogout);
+      window.removeEventListener('storage', handleAuthRefresh);
+    };
+  }, [checkAuthStatus, updateAuthState, router]);
+
+  // Clean up auth data when wallet disconnects
+  useEffect(() => {
+    if (!address && status === "disconnected") {
+      sessionStorage.removeItem("message");
+      sessionStorage.removeItem("signature");
+      updateAuthState({ 
+        isAuthenticated: false, 
+        token: null, 
+        user: null,
+        isLoading: false 
+      });
+    }
+  }, [address, status, updateAuthState]);
+
+  const value: AuthContextType = {
+    // Legacy state for compatibility
     currentStep,
     email: "", // Keeping for compatibility but not used
     completionResult,
+    
+    // Enhanced auth state
+    isAuthenticated: authState.isAuthenticated,
+    isAuthenticating: authState.isAuthenticating,
+    isLoading: authState.isLoading,
+    token: authState.token,
+    user: authState.user,
 
     // Actions
-
     setEmail: () => {}, // No-op function for compatibility
     setCompletionResult,
     goToNextStep,
@@ -139,11 +204,9 @@ export const RegisterProvider: React.FC<RegisterProviderProps> = ({
     goToStep,
     completeRegister,
     logoutUser,
+    refreshAuth: checkAuthStatus,
+    updateAuthState,
   };
 
-  return (
-    <RegisterContext.Provider value={value}>
-      {children}
-    </RegisterContext.Provider>
-  );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
