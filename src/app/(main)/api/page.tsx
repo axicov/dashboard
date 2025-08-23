@@ -3,36 +3,26 @@
 import React, { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { KeyRound, Loader2 } from "lucide-react";
+import { KeyRound } from "lucide-react";
 import ApiTable from "@/components/table/api-table";
 import { useAppKitAccount } from "@reown/appkit/react";
 import { useAuthContext } from "@/components/providers/auth-provider";
+import { useDialog } from "@/components/providers/dialog-provider";
+import { useUI } from "@/components/providers/ui-provider";
 import axios from "axios";
 import { API_URL } from "@/constants";
-
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 
 import { useSignMessage } from "wagmi";
 import { Address, UserRejectedRequestError } from "viem";
 import { ApiKeyFetchDataResponse } from "@/interfaces/api";
-import { DialogData } from "@/interfaces/client";
 
 const ApiKeys = () => {
-  const [loading, setLoading] = useState(false);
-
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [dialogData, setDialogData] = useState<DialogData>();
   const [apiKeyData, setApiKeyData] = useState<ApiKeyFetchDataResponse[]>([]);
 
   const { address } = useAppKitAccount();
   const { logoutUser } = useAuthContext();
+  const { showDialog, hideDialog } = useDialog();
+  const { setLoading } = useUI();
   const { signMessageAsync } = useSignMessage();
 
   const createApiKey = async () => {
@@ -86,7 +76,7 @@ const ApiKeys = () => {
 
         console.log(data.data);
         setApiKeyData(data.data);
-        setDialogOpen(false);
+        hideDialog();
       } else {
         throw Error("Sig or address not found");
       }
@@ -103,6 +93,7 @@ const ApiKeys = () => {
     const message = `Deleting api key from axicov with id: ${id} at timestamp: ${timestamp}`;
 
     try {
+      setLoading(true);
       const signature = await signMessageAsync({
         message,
         account: address as Address,
@@ -157,14 +148,12 @@ const ApiKeys = () => {
           <Button
             className="flex cursor-pointer items-center text-white border-2 border-red-900 justify-center gap-3 px-4 p-2 rounded-lg transition-all duration-200 hover:scale-105 hover:shadow-lg hover:shadow-red-500/25"
             onClick={() => {
-              setDialogData({
+              showDialog({
                 title: "Create an Api Key",
                 description:
                   "You are going to create an api key for which you'll have to sign a message",
-                loading,
                 onClick: () => createApiKey(),
               });
-              setDialogOpen(true);
             }}
             style={{
               background:
@@ -174,45 +163,10 @@ const ApiKeys = () => {
             <KeyRound className="text-white h-4 aspect-square" />
             <p>Create Api Key</p>
           </Button>
-
-          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-            <DialogContent className="sm:max-w-md">
-              <DialogHeader>
-                <DialogTitle>{dialogData?.title}</DialogTitle>
-                <DialogDescription>{dialogData?.description}</DialogDescription>
-              </DialogHeader>
-              <DialogFooter className="sm:justify-start">
-                <Button
-                  disabled={loading}
-                  onClick={dialogData?.onClick}
-                  className="text-white rounded-full cursor-pointer"
-                >
-                  {loading ? (
-                    <Loader2 className="animate-spin" />
-                  ) : (
-                    "Sign Message"
-                  )}
-                </Button>
-                <Button
-                  variant={"outline"}
-                  className="rounded-full cursor-pointer"
-                  onClick={() => setDialogOpen(false)}
-                >
-                  Close
-                </Button>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
         </div>
       </div>
 
-      <ApiTable
-        data={apiKeyData}
-        deleteApiKey={deleteApiKeys}
-        setDialogData={setDialogData}
-        loading={loading}
-        setDialogOpen={setDialogOpen}
-      />
+      <ApiTable data={apiKeyData} deleteApiKey={deleteApiKeys} />
     </div>
   );
 };

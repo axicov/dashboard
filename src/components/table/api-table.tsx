@@ -12,22 +12,17 @@ import {
 } from "@/components/ui/table";
 import { Button } from "../ui/button";
 import { Copy, Trash2, Check } from "lucide-react";
-import { DialogData } from "@/interfaces/client";
+import { useDialog } from "@/components/providers/dialog-provider";
 
 const ApiTable = ({
   data,
   deleteApiKey,
-  setDialogData,
-  loading,
-  setDialogOpen,
 }: {
   data: ApiKeyFetchDataResponse[];
   deleteApiKey: (id: number) => Promise<void>;
-  setDialogData: React.Dispatch<React.SetStateAction<DialogData | undefined>>;
-  loading: boolean;
-  setDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }) => {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const { showDialog } = useDialog();
 
   return (
     <div className="mb-4 border rounded-2xl overflow-hidden backdrop-blur-xs relative">
@@ -107,14 +102,12 @@ const ApiTable = ({
                     </Button>
                     <Button
                       onClick={() => {
-                        setDialogData({
+                        showDialog({
                           title: "Delete Api Key",
                           description:
                             "This will require a signature, after signing the message your api key will be deleted",
-                          loading,
                           onClick: () => deleteApiKey(data.id),
                         });
-                        setDialogOpen(true);
                       }}
                       className="rounded-md group bg-primary cursor-pointer text-white"
                     >

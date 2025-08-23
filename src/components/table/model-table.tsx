@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Table,
   TableBody,
@@ -6,11 +8,33 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Cloud, FlameIcon, Trash2 } from "lucide-react";
+import { Cloud, FlameIcon, FolderEdit } from "lucide-react";
 import { Button } from "../ui/button";
 import { SingleWorkflowData } from "@/interfaces/client";
+import { Input } from "../ui/input";
+import { useDialog } from "../providers/dialog-provider";
+import { Label } from "../ui/label";
+import { Textarea } from "../ui/textarea";
+import { useState, forwardRef, useImperativeHandle } from "react";
 
-function ModelTable({ workflowData }: { workflowData: SingleWorkflowData[] }) {
+interface WorkflowValues {
+  name: string;
+  description: string;
+}
+
+function ModelTable({
+  workflowData,
+  editWorkflow,
+}: {
+  workflowData: SingleWorkflowData[];
+  editWorkflow: (
+    id: string,
+    title: string,
+    description: string
+  ) => Promise<void>;
+}) {
+  const { showDialog, hideDialog } = useDialog();
+
   const getStatusColor = (status: boolean) => {
     switch (status) {
       case true:
@@ -28,15 +52,16 @@ function ModelTable({ workflowData }: { workflowData: SingleWorkflowData[] }) {
       <Table onClick={() => console.log(workflowData)}>
         <TableHeader>
           <TableRow className="bg-table-head">
-            <TableHead className="w-[30vw]">
+            <TableHead className="w-[30vw] text-white/60">
               <div className="px-2">Model Info</div>
             </TableHead>
 
-            <TableHead className="text-center">Cost</TableHead>
-            <TableHead className="text-center">Executions</TableHead>
-
+            <TableHead className=" text-white/60">Executions</TableHead>
+            <TableHead className=" text-white/60">Deployments</TableHead>
+            <TableHead className=" text-white/60">Cost</TableHead>
+            <TableHead className="text-white/60">Status</TableHead>
             <TableHead className="text-right">
-              <p className="mr-4">Status</p>
+              <p className="mr-4 text-white/60">Actions</p>
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -53,12 +78,11 @@ function ModelTable({ workflowData }: { workflowData: SingleWorkflowData[] }) {
                   </p>
                 </div>
               </TableCell>
-              <TableCell className="text-center">
-                {data.costPerExecution}
-              </TableCell>
-              <TableCell className="text-center">{data.runs}</TableCell>
+              <TableCell>{data.runs}</TableCell>
+              <TableCell>{data.deployments}</TableCell>
+              <TableCell>{data.costPerExecution}</TableCell>
               <TableCell>
-                <div className="w-full flex justify-end">
+                <div className="w-full flex">
                   <div
                     className={`text-sm inline-flex mr-4 rounded-lg justify-center items-center gap-1 p-1 px-2 font-medium capitalize ${getStatusColor(
                       data.ready
@@ -75,6 +99,41 @@ function ModelTable({ workflowData }: { workflowData: SingleWorkflowData[] }) {
                   </div>
                 </div>
               </TableCell>
+              <TableCell>
+                <div className="w-full flex justify-end">
+                  <Button
+                    onClick={() =>
+                      showDialog({
+                        title: "Edit Workflow",
+                        description:
+                          "Edit any of the fields for your workflow and then sign a message to confirm",
+                        onClick: async (formData: WorkflowValues) => {
+                          if (
+                            formData.name === data.name &&
+                            formData.description === data.description
+                          ) {
+                            hideDialog();
+                          } else {
+                            await editWorkflow(
+                              data.id.toString(),
+                              formData.name,
+                              formData.description
+                            );
+                          }
+                        },
+                        content: (
+                          <DialogForm
+                            initialData={{ name: data.name, description: data.description }}
+                          />
+                        ),
+                      })
+                    }
+                    className="text-blue-200 bg-transparent cursor-pointer mr-4"
+                  >
+                    <FolderEdit size={16} />
+                  </Button>
+                </div>
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>
@@ -82,5 +141,43 @@ function ModelTable({ workflowData }: { workflowData: SingleWorkflowData[] }) {
     </div>
   );
 }
+
+const DialogForm = forwardRef<
+  { getFormData: () => WorkflowValues },
+  { initialData: WorkflowValues }
+>(({ initialData }, ref) => {
+  const [formData, setFormData] = useState<WorkflowValues>(initialData);
+
+  useImperativeHandle(ref, () => ({
+    getFormData: () => formData,
+  }));
+
+  return (
+    <form>
+      <div className="grid gap-3 mb-3">
+        <Label>Title</Label>
+        <Input
+          value={formData.name}
+          placeholder="Title"
+          onChange={(e) =>
+            setFormData(prev => ({ ...prev, name: e.target.value }))
+          }
+        />
+      </div>
+      <div className="grid gap-3">
+        <Label>Description</Label>
+        <Textarea
+          placeholder="Description"
+          value={formData.description}
+          onChange={(e) =>
+            setFormData(prev => ({ ...prev, description: e.target.value }))
+          }
+        />
+      </div>
+    </form>
+  );
+});
+
+DialogForm.displayName = 'DialogForm';
 
 export default ModelTable;

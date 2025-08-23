@@ -1,8 +1,10 @@
+import React from "react";
+
 export interface DialogData {
   title: string;
   description: string;
-  loading: boolean;
-  onClick: () => void | Promise<void>;
+  onClick: (formData?: any) => void | Promise<void>;
+  content?: React.ReactNode;
 }
 
 export interface SingleWorkflowData {
@@ -12,4 +14,5 @@ export interface SingleWorkflowData {
   runs: number;
   ready: boolean;
   id: number;
+  deployments: number;
 }
