@@ -4,6 +4,8 @@ import { useAuthContext } from "@/components/providers/auth-provider";
 import { useRouter } from "next/navigation";
 import { useEffect, ReactNode } from "react";
 import { Loader2 } from "lucide-react";
+import { useAppKitAccount } from "@reown/appkit/react";
+import { useAccount } from "wagmi";
 
 interface AuthGuardProps {
   children: ReactNode;
@@ -13,9 +15,19 @@ interface AuthGuardProps {
 export const AuthGuard = ({ children, fallback }: AuthGuardProps) => {
   const { isAuthenticated, isLoading } = useAuthContext();
   const router = useRouter();
+  const { status } = useAccount();
 
   useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
+    console.log(status);
+  }, [status]);
+
+  useEffect(() => {
+    if (
+      !isLoading &&
+      !isAuthenticated &&
+      status !== "connected" &&
+      status !== "connecting"
+    ) {
       router.push("/auth");
     }
   }, [isAuthenticated, isLoading, router]);

@@ -169,19 +169,24 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     };
   }, [checkAuthStatus, updateAuthState, router]);
 
-  // Clean up auth data when wallet disconnects
+  // Only clean up auth data on explicit disconnect (not on page reload) - FIXED VERSION
   useEffect(() => {
     if (!address && status === "disconnected") {
-      sessionStorage.removeItem("message");
-      sessionStorage.removeItem("signature");
-      updateAuthState({ 
-        isAuthenticated: false, 
-        token: null, 
-        user: null,
-        isLoading: false 
-      });
+      // Only clear if the user was previously authenticated
+      // This prevents clearing on page reload when wallet is still connecting
+      const wasAuthenticated = sessionStorage.getItem("signature");
+      if (wasAuthenticated && authState.isAuthenticated) {
+        sessionStorage.removeItem("message");
+        sessionStorage.removeItem("signature");
+        updateAuthState({ 
+          isAuthenticated: false, 
+          token: null, 
+          user: null,
+          isLoading: false 
+        });
+      }
     }
-  }, [address, status, updateAuthState]);
+  }, [address, status, updateAuthState, authState.isAuthenticated]);
 
   const value: AuthContextType = {
     // Legacy state for compatibility
