@@ -45,7 +45,7 @@ export default function WalletStep() {
 
       console.log(sig);
 
-      const { data } = await api.post(`/developers`, {
+      const { data } = await api.post(`/users/login`, {
         wallet: address,
         signature: sig,
         message,
@@ -58,10 +58,10 @@ export default function WalletStep() {
       if (data.success) {
         sessionStorage.setItem("message", message);
         sessionStorage.setItem("signature", sig);
-        
+
         // Dispatch auth refresh event for immediate UI updates
-        window.dispatchEvent(new CustomEvent('auth:refresh'));
-        
+        window.dispatchEvent(new CustomEvent("auth:refresh"));
+
         setCompletionResult({
           message: "You have logged in successfully",
           status: "success",

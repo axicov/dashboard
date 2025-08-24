@@ -2,7 +2,7 @@ import RegisterFlow from "@/components/auth/register-flow";
 import AnimatedBackground from "@/components/auth/animated-background";
 import Image from "next/image";
 
-function RegisterPageContent() {
+export default function RegisterPage() {
   return (
     <div className="bg-[#19191C] flex items-center justify-center">
       <div
@@ -63,8 +63,4 @@ function RegisterPageContent() {
       </div>
     </div>
   );
-}
-
-export default function RegisterPage() {
-  return <RegisterPageContent />;
 }
