@@ -13,7 +13,7 @@ import {
 import { useAuthContext } from "../providers/auth-provider";
 import Link from "next/link";
 
-export function Header() {
+export function DevHeader() {
   return (
     <header className="max-w-screen w-screen border-b flex items-center justify-center py-2">
       <div className="flex items-center justify-center w-full">
