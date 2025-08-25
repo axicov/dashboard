@@ -1,16 +1,7 @@
 "use client";
 
-import { Search, Bell, ChevronDown, BellRing, KeyRound } from "lucide-react";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Image from "next/image";
-import {
-  useAppKit,
-  useAppKitAccount,
-  useDisconnect,
-} from "@reown/appkit/react";
-import { useAuthContext } from "../providers/auth-provider";
 import Link from "next/link";
 
 export function DevHeader() {
@@ -59,7 +50,7 @@ export function DevHeader() {
               asChild
               className="flex bg-primary/30 items-center text-white justify-center gap-3 px-6 rounded-full"
             >
-              <Link href={"/api"}>
+              <Link href={"/dev/api"}>
                 <>
                   <p>Api Keys</p>
                 </>
