@@ -1,0 +1,20 @@
+<svg width="200" height="32" viewBox="0 0 200 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.8" y="0.8" width="198.4" height="30.4" rx="7.2" fill="url(#paint0_linear_2001_103)"/>
+<rect x="0.8" y="0.8" width="198.4" height="30.4" rx="7.2" fill="black" fill-opacity="0.2"/>
+<rect x="0.8" y="0.8" width="198.4" height="30.4" rx="7.2" stroke="url(#paint1_linear_2001_103)" stroke-width="1.6"/>
+<rect x="0.8" y="0.8" width="198.4" height="30.4" rx="7.2" stroke="url(#paint2_linear_2001_103)" stroke-width="1.6"/>
+<defs>
+<linearGradient id="paint0_linear_2001_103" x1="100" y1="0" x2="100" y2="90" gradientUnits="userSpaceOnUse">
+<stop stop-color="#202020"/>
+<stop offset="1" stop-color="#BC113B"/>
+</linearGradient>
+<linearGradient id="paint1_linear_2001_103" x1="9" y1="-8.4269e-07" x2="213" y2="22" gradientUnits="userSpaceOnUse">
+<stop offset="0.792413" stop-opacity="0"/>
+<stop offset="0.968008" stop-color="#BC113B"/>
+</linearGradient>
+<linearGradient id="paint2_linear_2001_103" x1="0" y1="16" x2="200" y2="16" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BC113B"/>
+<stop offset="0.152704" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
