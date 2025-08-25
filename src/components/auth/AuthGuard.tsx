@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, ReactNode } from "react";
 import { Loader2 } from "lucide-react";
 import { useAppKitAccount } from "@reown/appkit/react";
-import { useAccount } from "wagmi";
 
 interface AuthGuardProps {
   children: ReactNode;
@@ -15,7 +14,7 @@ interface AuthGuardProps {
 export const AuthGuard = ({ children, fallback }: AuthGuardProps) => {
   const { isAuthenticated, isLoading } = useAuthContext();
   const router = useRouter();
-  const { status } = useAccount();
+  const { status } = useAppKitAccount();
 
   useEffect(() => {
     console.log(status);

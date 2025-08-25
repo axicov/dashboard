@@ -36,7 +36,7 @@ const ApiKeys = () => {
       });
 
       if (signature) {
-        const { data } = await api.post(`/developers/api-keys`, {
+        const { data } = await api.post(`/users/api-keys`, {
           wallet: address,
           signature,
           message,
@@ -65,10 +65,9 @@ const ApiKeys = () => {
       const sig = sessionStorage.getItem("signature");
 
       if (sig && address) {
-        const { data } = await api.get(`/developers/api-keys`, {
+        const { data } = await api.get(`/users/api-keys`, {
           headers: {
             "X-Auth-Signature": sig,
-            "X-User-Role": "developer",
             "X-Wallet-Address": address.toString(),
           },
         });
@@ -98,7 +97,7 @@ const ApiKeys = () => {
         account: address as Address,
       });
 
-      const { data } = await api.delete(`/developers/api-keys/${id}`, {
+      const { data } = await api.delete(`/users/api-keys/${id}`, {
         data: {
           wallet: address,
           signature,
