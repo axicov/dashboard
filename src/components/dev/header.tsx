@@ -27,25 +27,6 @@ export function DevHeader() {
 
           {/* Search */}
           <div className="flex items-center gap-4">
-            {/* <div className="relative">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
-            <Input
-              placeholder="Search"
-              className="pl-10 bg-[#202020] text-white placeholder-gray-400 border w-63 h-8"
-            />
-            <div className="absolute right-3 top-1/2 transform -translate-y-1/2"></div>
-          </div> */}
-            {/* Profile */}
-
-            {/* Notification */}
-            {/* <Button
-            variant="ghost"
-            size="icon"
-            className="bg-[#202020] text-gray-400 hover:bg-[#313131] border h-8 w-8"
-            onClick={logoutUser}
-          >
-            <BellRing className="w-4 h-4" />
-          </Button> */}
             <Button
               asChild
               className="flex bg-primary/30 items-center text-white justify-center gap-3 px-6 rounded-full"

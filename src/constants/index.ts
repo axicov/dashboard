@@ -4,6 +4,7 @@ interface SidebarLink {
   name: string;
   icon: string;
   href: string;
+  label: string;
 }
 
 export const sidebarLinks: SidebarLink[] = [
@@ -11,31 +12,37 @@ export const sidebarLinks: SidebarLink[] = [
     name: "Store",
     icon: "Store",
     href: "/",
+    label: "Beta",
   },
   {
     name: "Dev Dashboard",
     icon: "LayoutGrid",
     href: "/dev",
+    label: "Beta",
   },
   {
     name: "My Agents",
     icon: "Bot",
     href: "/agents",
+    label: "Coming Soon",
   },
   {
     name: "Workflows",
     icon: "Workflow",
     href: "https://youtu.be/dQw4w9WgXcQ?si=_uPPGO7sZ_F2UXfE",
+    label: "Coming Soon",
   },
   {
     name: "ANS",
     icon: "ScrollText",
     href: "https://youtu.be/dQw4w9WgXcQ?si=_uPPGO7sZ_F2UXfE",
+    label: "Coming Soon",
   },
   {
     name: "Stake",
     icon: "Settings",
     href: "https://youtu.be/dQw4w9WgXcQ?si=_uPPGO7sZ_F2UXfE",
+    label: "Coming Soon",
   },
 ];
 
