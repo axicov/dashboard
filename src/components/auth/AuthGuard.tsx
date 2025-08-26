@@ -21,12 +21,7 @@ export const AuthGuard = ({ children, fallback }: AuthGuardProps) => {
   }, [status]);
 
   useEffect(() => {
-    if (
-      !isLoading &&
-      !isAuthenticated &&
-      status !== "connected" &&
-      status !== "connecting"
-    ) {
+    if (!isLoading && !isAuthenticated && status !== "connecting") {
       router.push("/auth");
     }
   }, [isAuthenticated, isLoading, router]);

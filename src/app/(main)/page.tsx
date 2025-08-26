@@ -70,12 +70,12 @@ export default function Dashboard() {
       {/* <Sidebar /> */}
       <div className="h-screen flex flex-col font-poppins">
         {/* Top Navigation */}
-        <Header/>
+        <Header />
 
         {/* Main Content */}
         <div className="flex h-[calc(100vh-4rem)] px-6 py-2">
           {/* Inner curved block */}
-          <div className="flex bg-[#1C1B1B]/70 border w-full rounded-2xl overflow-y-auto relative">
+          <div className="flex bg-[#1C1B1B]/50 border w-full rounded-2xl overflow-hidden relative">
             {/* Toggle Button */}
             <Button
               variant="ghost"
@@ -91,14 +91,13 @@ export default function Dashboard() {
             </Button>
 
             {/* Background Div */}
-            <div className="absolute w-[300px] h-[300px] -top-10 -left-10 bg-radial from-[#FD356E] to-[#BC113B]/10 z-0" />
-
+            <div className="absolute w-[300px] h-[300px] -top-10 -left-10 rounded-full bg-radial from-[#FD356E] to-[#BC113B]/10 z-0" />
             <motion.div
               animate={{
                 width: agentCenterOpen ? "75%" : "100%",
               }}
               transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="overflow-y-auto p-0 bg-[#1C1B1BB2] w-full backdrop-blur-xl"
+              className="overflow-y-auto p-0 bg-[#1C1B1BB2] w-full backdrop-blur-[30px]"
             >
               <div className="flex h-10 items-center justify-between py-2 px-4 border-b bg-[#29292961] backdrop-blur-xl">
                 <div className="flex items-center space-x-2 text-[#535353]">
@@ -259,9 +258,7 @@ export default function Dashboard() {
                   <div className="h-10 flex items-center justify-between py-2 px-4 border-b bg-[#29292961] backdrop-blur-xl">
                     <div className="flex items-center text-[#535353] gap-2">
                       <RadioTower className="w-4 h-4" />
-                      <span className="text-xs">
-                        Deployed Agents Overview
-                      </span>
+                      <span className="text-xs">Deployed Agents Overview</span>
                     </div>
                   </div>
                   <div className="flex items-center justify-between px-5 pt-3">
