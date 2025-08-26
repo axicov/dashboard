@@ -91,7 +91,7 @@ export default function Dashboard() {
             </Button>
 
             {/* Background Div */}
-            <div className="absolute w-[300px] h-[300px] -top-10 -left-10 rounded-full bg-radial from-[#FD356E] to-[#BC113B]/10 z-0" />
+            {/* <div className="absolute w-[300px] h-[300px] -top-10 -left-10 rounded-full bg-radial from-[#FD356E] to-[#BC113B]/10 z-0" /> */}
             <motion.div
               animate={{
                 width: agentCenterOpen ? "75%" : "100%",

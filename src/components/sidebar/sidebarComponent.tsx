@@ -10,7 +10,16 @@ import {
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
-import { Bot, DiamondPlus, DollarSign, LayoutGrid, MessageSquare, ScrollText, Store, Workflow } from "lucide-react";
+import {
+  Bot,
+  DiamondPlus,
+  DollarSign,
+  LayoutGrid,
+  MessageSquare,
+  ScrollText,
+  Store,
+  Workflow,
+} from "lucide-react";
 import { Button } from "../ui/button";
 import { usePathname } from "next/navigation";
 import { sidebarLinks } from "@/constants";
@@ -30,13 +39,15 @@ const getIcon = (iconName: string) => {
 };
 const getBadge = (listLabel: string) => {
   const listLabelMap: { [key: string]: string } = {
-    "beta": "bg-yellow-500/20 text-yellow-500",
-    "coming soon": "bg-red-500/20 text-red-500",
-  }
+    beta: "bg-yellow-300/20 text-yellow-300",
+    "coming soon": "bg-red-500/20 text-red-500/70",
+  };
   return listLabelMap[listLabel];
-}
+};
 
-export function SidebarComponent({children,} : Readonly<{children:React.ReactNode}>) {
+export function SidebarComponent({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   const pathname = usePathname();
   const links = sidebarLinks;
   const [open, setOpen] = useState(false);
@@ -44,7 +55,7 @@ export function SidebarComponent({children,} : Readonly<{children:React.ReactNod
   return (
     <div
       className={cn(
-        "mx-auto flex w-full h-screen flex-1 flex-col overflow-hidden rounded-md md:flex-row bg-[#313131]/20",
+        "mx-auto flex w-full h-screen flex-1 flex-col overflow-hidden rounded-md md:flex-row bg-[#313131]/20"
       )}
     >
       <Sidebar open={open} setOpen={setOpen}>
@@ -57,11 +68,18 @@ export function SidebarComponent({children,} : Readonly<{children:React.ReactNod
                 {open && "Create Agent"}
               </div>
               <Button
-                className="w-full aspect-[5/1] py-4 px-2 text-white hover:text-[#DDDDDD] justify-start border-0 bg-transparent"
+                className="w-full aspect-[5/1] py-4 px-2 text-white transition-all duration-200 cursor-pointer hover:shadow-lg hover:shadow-red-500/25  hover:text-[#DDDDDD] border-red-900 border-2 justify-start bg-transparent"
+                // style={{
+                //   backgroundImage: "url('/primary_button.svg')",
+                //   backgroundSize: "cover",
+                //   backgroundPosition: "center center",
+                // }}
+
+                // className="flex cursor-pointer items-center text-white border-2 border-red-900 justify-center gap-3 px-4 p-2 rounded-lg transition-all duration-200 hover:scale-105 hover:shadow-lg hover:shadow-red-500/25"
+
                 style={{
-                  backgroundImage: "url('/primary_button.svg')",
-                  backgroundSize: "cover",
-                  backgroundPosition: "center center",
+                  background:
+                    "linear-gradient(360deg, #BC113B -57.81%, rgba(86, 8, 27, 0) 100%)",
                 }}
                 // onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
               >
@@ -77,38 +95,43 @@ export function SidebarComponent({children,} : Readonly<{children:React.ReactNod
               <div className="flex flex-col gap-3">
                 {links.map((link, idx) => {
                   const isActive = pathname === link.href;
-                    return (
-                      <a
-                        key={idx}
-                        href={link.href}
-                        className="flex items-center justify-start gap-2 w-full group/sidebar py-2 h-8"
-                      >
-                        {getIcon(link.icon)}
-                        <motion.span
-                          animate={{
-                            display: animate ? (open ? "flex" : "none") : "inline-block",
-                            opacity: animate ? (open ? 1 : 0) : 1,
-                          }}
-                          className={cn(
-                            "text-neutral-700 w-full flex justify-between text-sm group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre inline-block !p-0 !m-0",
-                            isActive
+                  return (
+                    <a
+                      key={idx}
+                      href={link.href}
+                      className="flex items-center justify-start gap-2 w-full group/sidebar py-2 h-8"
+                    >
+                      {getIcon(link.icon)}
+                      <motion.span
+                        animate={{
+                          display: animate
+                            ? open
+                              ? "flex"
+                              : "none"
+                            : "inline-block",
+                          opacity: animate ? (open ? 1 : 0) : 1,
+                        }}
+                        className={cn(
+                          "text-neutral-700 w-full flex justify-between text-sm group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre inline-block !p-0 !m-0",
+                          isActive
                             ? "dark:text-white"
                             : "text-white/50 dark:group-hover/sidebar:text-white"
-                          )}
-                        >
-                          {link.name}
-                          {link.label && (
-                            <Badge
-                              className={cn("border-transparent",
-                                getBadge(link.label.toLowerCase())
-                              )}
-                            >
-                              {link.label}
-                            </Badge>
-                          )}
-                        </motion.span>
-                      </a>
-                    )
+                        )}
+                      >
+                        {link.name}
+                        {link.label && (
+                          <Badge
+                            className={cn(
+                              "border-transparent",
+                              getBadge(link.label.toLowerCase())
+                            )}
+                          >
+                            {link.label}
+                          </Badge>
+                        )}
+                      </motion.span>
+                    </a>
+                  );
                 })}
               </div>
             </div>
@@ -132,7 +155,8 @@ export function SidebarComponent({children,} : Readonly<{children:React.ReactNod
           </div>
         </SidebarBody>
       </Sidebar>
-      {/* <Dashboard /> */}{children}
+      {/* <Dashboard /> */}
+      {children}
     </div>
   );
 }
@@ -160,19 +184,18 @@ export const Logo = () => {
   );
 };
 export const LogoIcon = () => {
-    return (
-        <a
-        href="#"
-        className="relative z-20 flex items-center space-x-2 py-1 text-sm  h-16 border-b px-4 font-normal text-black"
-        >
-        <Image
-            src={"/logo.svg"}
-            alt="Logo"
-            width={24}
-            height={24}
-            className="rounded-full"
-            />
-        </a>
-    );
+  return (
+    <a
+      href="#"
+      className="relative z-20 flex items-center space-x-2 py-1 text-sm  h-16 border-b px-4 font-normal text-black"
+    >
+      <Image
+        src={"/logo.svg"}
+        alt="Logo"
+        width={24}
+        height={24}
+        className="rounded-full"
+      />
+    </a>
+  );
 };
-
