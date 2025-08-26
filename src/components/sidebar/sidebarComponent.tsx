@@ -24,6 +24,7 @@ import { Button } from "../ui/button";
 import { usePathname } from "next/navigation";
 import { sidebarLinks } from "@/constants";
 import { Badge } from "../ui/badge";
+import Link from "next/link";
 
 const getIcon = (iconName: string) => {
   const iconMap = {
@@ -96,7 +97,7 @@ export function SidebarComponent({
                 {links.map((link, idx) => {
                   const isActive = pathname === link.href;
                   return (
-                    <a
+                    <Link
                       key={idx}
                       href={link.href}
                       className="flex items-center justify-start gap-2 w-full group/sidebar py-2 h-8"
@@ -130,7 +131,7 @@ export function SidebarComponent({
                           </Badge>
                         )}
                       </motion.span>
-                    </a>
+                    </Link>
                   );
                 })}
               </div>
@@ -162,7 +163,7 @@ export function SidebarComponent({
 }
 export const Logo = () => {
   return (
-    <a
+    <Link
       href="/"
       className="relative z-20 flex items-center space-x-2 py-1 text-sm text-black h-16 border-b px-4"
     >
@@ -180,12 +181,12 @@ export const Logo = () => {
       >
         Axicov
       </motion.span>
-    </a>
+    </Link>
   );
 };
 export const LogoIcon = () => {
   return (
-    <a
+    <Link
       href="#"
       className="relative z-20 flex items-center space-x-2 py-1 text-sm  h-16 border-b px-4 font-normal text-black"
     >
@@ -196,6 +197,6 @@ export const LogoIcon = () => {
         height={24}
         className="rounded-full"
       />
-    </a>
+    </Link>
   );
 };
