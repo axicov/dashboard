@@ -1,0 +1,19 @@
+<svg width="200" height="32" viewBox="0 0 200 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.8" y="0.800061" width="198.4" height="30.4" rx="7.2" fill="url(#paint0_linear_2001_109)"/>
+<rect x="0.8" y="0.800061" width="198.4" height="30.4" rx="7.2" stroke="url(#paint1_linear_2001_109)" stroke-width="1.6"/>
+<rect x="0.8" y="0.800061" width="198.4" height="30.4" rx="7.2" stroke="url(#paint2_linear_2001_109)" stroke-opacity="0.2" stroke-width="1.6"/>
+<defs>
+<linearGradient id="paint0_linear_2001_109" x1="100" y1="6.10352e-05" x2="100" y2="59.0001" gradientUnits="userSpaceOnUse">
+<stop stop-color="#202020"/>
+<stop offset="1" stop-color="#393939"/>
+</linearGradient>
+<linearGradient id="paint1_linear_2001_109" x1="9" y1="6.01925e-05" x2="213" y2="22.0001" gradientUnits="userSpaceOnUse">
+<stop offset="0.792413" stop-opacity="0"/>
+<stop offset="0.968008" stop-color="#6E6E6E"/>
+</linearGradient>
+<linearGradient id="paint2_linear_2001_109" x1="100" y1="6.10352e-05" x2="100" y2="32.0001" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0"/>
+<stop offset="1" stop-color="#4A4A4A"/>
+</linearGradient>
+</defs>
+</svg>

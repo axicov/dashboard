@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Link } from "lucide-react";
-import { ModelType } from "@/types/model";
+import { ModelType, Params } from "@/types/model";
 
 interface ReadmeSectionProps {
   model: ModelType;
@@ -17,7 +17,7 @@ export function ReadmeSection({ model }: ReadmeSectionProps) {
 
       {/* Tags */}
       <div className="flex flex-wrap gap-2">
-        {model.tags.split(',').map((tag: string, index) => (
+        {(model.tags as string[]).map((tag: string, index: number) => (
           <Badge
             key={index}
             variant="secondary"
@@ -31,40 +31,53 @@ export function ReadmeSection({ model }: ReadmeSectionProps) {
       {/* Content - Display model's readme */}
       <div className="space-y-6">
         <div className="prose prose-invert max-w-none">
-          <div 
+          <div
             className="text-muted-foreground whitespace-pre-wrap"
-            dangerouslySetInnerHTML={{ __html: model.readme.replace(/\n/g, '<br/>') }}
+            dangerouslySetInnerHTML={{
+              __html: model.readme.replace(/\n/g, "<br/>"),
+            }}
           />
         </div>
-        
+
         {/* Environment Variables Section */}
-        {Object.keys(model.environmentVars).length > 0 && (
-          <section>
-            <h3 className="text-lg font-semibold mb-3">Environment Variables</h3>
-            <ul className="space-y-2 text-muted-foreground">
-              {Object.entries(model.environmentVars).map(([key]) => (
-                <li key={key} className="flex items-center gap-2">
-                  <span className="text-red-400 font-mono">{key}</span>
-                  <span className="text-gray-500">-</span>
-                  <span className="text-xs text-gray-400">configured</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+        {model.environmentVars &&
+          Object.keys(model.environmentVars).length > 0 && (
+            <section>
+              <h3 className="text-lg font-semibold mb-3">
+                Environment Variables
+              </h3>
+              <ul className="space-y-2 text-muted-foreground">
+                {Object.entries(model.environmentVars).map(([key]) => (
+                  <li key={key} className="flex items-center gap-2">
+                    <span className="text-red-400 font-mono">{key}</span>
+                    <span className="text-gray-500">-</span>
+                    <span className="text-xs text-gray-400">configured</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
         {/* Parameters Section */}
-        {Object.keys(model.params).length > 0 && (
+        {model.params && Object.keys(JSON.parse(model.params)).length > 0 && (
           <section>
-            <h3 className="text-lg font-semibold mb-3">Parameters</h3>
+            <h3 className="text-lg font-semibold mb-3">Agent Parameters</h3>
             <ul className="space-y-2 text-muted-foreground">
-              {Object.entries(model.params).map(([key, value]) => (
-                <li key={key} className="flex items-start gap-2">
-                  <span className="text-foreground font-mono">{key}</span>
-                  <span className="text-gray-500">:</span>
-                  <span className="text-sm">{JSON.stringify(value)}</span>
-                </li>
-              ))}
+              {Object.entries(JSON.parse(model.params) as Params).map(
+                ([key, value], idx: number) => (
+                  <li key={idx} className="flex flex-col gap-1 break-all">
+                    <p className="text-md font-semibold">
+                      <span className="text-white">{key || ""} : </span>
+                      <span className="font-medium">
+                        {value?.description || ""}
+                      </span>
+                    </p>
+                    <p className="text-sm break-words word-break break-all overflow-wrap-anywhere whitespace-pre-wrap max-w-full">
+                      {/* {value ? JSON.stringify(value) : ""} */}
+                    </p>
+                  </li>
+                )
+              )}
             </ul>
           </section>
         )}
@@ -74,13 +87,15 @@ export function ReadmeSection({ model }: ReadmeSectionProps) {
           <h3 className="text-lg font-semibold mb-3">Configuration Details</h3>
           <ul className="space-y-1">
             <li className="text-muted-foreground">
-              <span className="text-foreground font-mono">Port:</span> {model.port}
+              <p className="text-foreground font-mono">Port:</p> {model.port}
             </li>
             <li className="text-muted-foreground">
-              <span className="text-foreground font-mono">Cost per execution:</span> ${model.costPerExecution}
+              <p className="text-foreground font-mono">Cost per execution:</p> $
+              {model.costPerExecution}
             </li>
             <li className="text-muted-foreground">
-              <span className="text-foreground font-mono">Status:</span> {model.ready ? 'Ready' : 'Not Ready'}
+              <p className="text-foreground font-mono">Status:</p>{" "}
+              {model.ready ? "Ready" : "Not Ready"}
             </li>
           </ul>
         </section>

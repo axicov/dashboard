@@ -43,7 +43,7 @@ export default async function RootLayout({
         >
           <WalletProvider cookies={cookie}>
             <AuthProvider>
-              <div className="flex items-center max-w-screen overflow-x-hidden justify-center">
+              <div className="h-screen w-screen overflow-x-hidden overflow-y-hidden">
                 {children}
               </div>
             </AuthProvider>
