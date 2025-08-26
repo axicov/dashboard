@@ -17,22 +17,27 @@ export function ReleasesSection({ model }: ReleasesSectionProps) {
       features: [
         {
           highlight: "Enhanced Performance",
-          subtext: `Optimized for ${model.costPerExecution} cost per execution`
+          subtext: `Optimized for ${model.costPerExecution} cost per execution`,
         },
         {
           highlight: "Environment Configuration",
-          subtext: `${Object.keys(model.environmentVars).length} environment variables configured`
+          subtext: `${
+            model.environmentVars && Object.keys(model.environmentVars).length
+          } environment variables configured`,
         },
         {
-          highlight: "Parameter Support", 
-          subtext: `${Object.keys(model.params).length} parameters available`
+          highlight: "Parameter Support",
+          subtext: `${
+            model.params &&
+            Object.keys(JSON.parse(model.params as string)).length
+          } parameters available`,
         },
         {
           highlight: "Port Configuration",
-          subtext: `Running on port ${model.port}`
-        }
-      ]
-    }
+          subtext: `Running on port ${model.port}`,
+        },
+      ],
+    },
   ];
 
   return (
@@ -63,7 +68,7 @@ export function ReleasesSection({ model }: ReleasesSectionProps) {
                   variant="default"
                   className="text-xs bg-transparent text-[#FF3E6E] border-[#FF3E6E] rounded-xl pt-1"
                 >
-                  {model.ready ? 'Ready' : 'In Development'}
+                  {model.ready ? "Ready" : "In Development"}
                 </Badge>
               </div>
               <p className="text-muted-foreground text-sm">

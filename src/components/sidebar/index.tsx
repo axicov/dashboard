@@ -11,12 +11,16 @@ import {
   Bot,
   ScrollText,
   DiamondPlus,
+  DollarSign,
+  Store,
 } from "lucide-react";
 import { useState } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
 import { sidebarLinks } from "@/constants";
+import api from "@/utils/api";
+import Link from "next/link";
 
 const getIcon = (iconName: string) => {
   const iconMap = {
@@ -24,7 +28,8 @@ const getIcon = (iconName: string) => {
     Bot: Bot,
     Workflow: Workflow,
     ScrollText: ScrollText,
-    Settings: Settings,
+    Settings: DollarSign,
+    Store: Store,
   };
   const IconComponent = iconMap[iconName as keyof typeof iconMap];
   return IconComponent ? <IconComponent className="w-4 h-4" /> : null;
@@ -32,7 +37,9 @@ const getIcon = (iconName: string) => {
 
 const Sidebar = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [models, setModels] = useState([]);
   const pathname = usePathname();
+
   return (
     <motion.div
       initial={false}
@@ -82,6 +89,7 @@ const Sidebar = () => {
             const isActive = pathname === link.href;
             return (
               <Button
+                asChild
                 key={link.name}
                 variant="default"
                 className={cn(
@@ -90,20 +98,15 @@ const Sidebar = () => {
                     ? "text-white border-0"
                     : "text-gray-400 hover:text-white"
                 )}
-                style={
-                  isActive
-                    ? {
-                        backgroundImage: "url('/secondary_button.svg')",
-                        backgroundSize: "cover",
-                        backgroundPosition: "center center",
-                      }
-                    : {
-                        backgroundImage: "none",
-                      }
-                }
               >
-                {getIcon(link.icon)}
-                {!sidebarCollapsed && <span className="ml-2">{link.name}</span>}
+                <Link href={link.href}>
+                  <>
+                    {getIcon(link.icon)}
+                    {!sidebarCollapsed && (
+                      <span className="ml-2">{link.name}</span>
+                    )}
+                  </>
+                </Link>
               </Button>
             );
           })}

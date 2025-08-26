@@ -3,22 +3,25 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import SearchComponent from "@/components/common/search-component";
+import Link from "next/link";
 
 export function Header() {
   return (
     <header className="border-border bg-background px-6 py-4 h-16">
       <div className="flex items-center justify-between">
         {/* Logo */}
-        <div className="flex items-center gap-2.5">
-          <Image
-            src={"/logo.svg"}
-            alt="Logo"
-            width={25}
-            height={25}
-            className="rounded-full"
-          />
-          <span className="text-xl font-semibold text-white">Axicov</span>
-        </div>
+        <Link href={"/"}>
+          <div className="flex items-center gap-2.5">
+            <Image
+              src={"/logo.svg"}
+              alt="Logo"
+              width={25}
+              height={25}
+              className="rounded-full"
+            />
+            <span className="text-xl font-semibold text-white">Axicov</span>
+          </div>
+        </Link>
 
         {/* Search */}
         <div className="flex items-center gap-2">

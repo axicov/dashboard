@@ -8,9 +8,14 @@ interface SidebarLink {
 
 export const sidebarLinks: SidebarLink[] = [
   {
-    name: "Dashboard",
-    icon: "LayoutGrid",
+    name: "Store",
+    icon: "Store",
     href: "/",
+  },
+  {
+    name: "Dev Dashboard",
+    icon: "LayoutGrid",
+    href: "/dev",
   },
   {
     name: "My Agents",
@@ -20,17 +25,17 @@ export const sidebarLinks: SidebarLink[] = [
   {
     name: "Workflows",
     icon: "Workflow",
-    href: "/workflows",
+    href: "https://youtu.be/dQw4w9WgXcQ?si=_uPPGO7sZ_F2UXfE",
   },
   {
-    name: "Dev Logs",
+    name: "ANS",
     icon: "ScrollText",
-    href: "/devlogs",
+    href: "https://youtu.be/dQw4w9WgXcQ?si=_uPPGO7sZ_F2UXfE",
   },
   {
-    name: "Settings",
+    name: "Stake",
     icon: "Settings",
-    href: "/settings",
+    href: "https://youtu.be/dQw4w9WgXcQ?si=_uPPGO7sZ_F2UXfE",
   },
 ];
 
