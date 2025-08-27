@@ -16,6 +16,7 @@ import { useDialog } from "../providers/dialog-provider";
 import { Label } from "../ui/label";
 import { Textarea } from "../ui/textarea";
 import { useState, forwardRef, useImperativeHandle } from "react";
+import { useRouter } from "next/navigation";
 
 interface WorkflowValues {
   name: string;
@@ -34,6 +35,7 @@ function ModelTable({
   ) => Promise<void>;
 }) {
   const { showDialog, hideDialog } = useDialog();
+  const router = useRouter();
 
   const getStatusColor = (status: boolean) => {
     switch (status) {
@@ -66,7 +68,22 @@ function ModelTable({
           </TableRow>
         </TableHeader>
         <TableBody>
-          {workflowData.map((data) => (
+          {workflowData.length === 0 ? (
+            <TableRow>
+              <TableCell colSpan={6} className="text-center py-12">
+                <div className="flex flex-col items-center gap-4 py-6">
+                  <p className="text-white/60 text-lg">Generate API key to monitor workflows</p>
+                  <Button 
+                    onClick={() => router.push('/dev/api')}
+                    className="bg-[#bc113b] hover:bg-[#b9103a] text-white"
+                  >
+                    Go to API Settings
+                  </Button>
+                </div>
+              </TableCell>
+            </TableRow>
+          ) : (
+            workflowData.map((data) => (
             <TableRow key={data.id}>
               <TableCell className="font-medium w-80">
                 <div className="p-2 flex flex-col max-w-full">
@@ -138,7 +155,8 @@ function ModelTable({
                 </div>
               </TableCell>
             </TableRow>
-          ))}
+            ))
+          )}
         </TableBody>
       </Table>
     </div>
