@@ -6,7 +6,6 @@ import {
   Star,
   ChevronDown,
   X,
-  BellRing,
   Bot,
   Terminal,
   RadioTower,
@@ -14,7 +13,6 @@ import {
   SlidersHorizontal,
   ArrowUpWideNarrow,
   SquareDashedKanban,
-  LayoutGrid,
   CalendarRange,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -24,8 +22,6 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { formatStarred } from "@/lib/utils";
 import { recentAgents } from "@/constants";
 import Link from "next/link";
-import Sidebar from "@/components/sidebar";
-import SearchComponent from "@/components/common/search-component";
 import api from "@/utils/api";
 import { useAppKitAccount } from "@reown/appkit/react";
 import { ModelType } from "@/types/model";
@@ -69,39 +65,19 @@ export default function Dashboard() {
     <div className="h-full bg-[#19191C] w-full place-content-around ">
       {/* <Sidebar /> */}
       <div className="h-screen flex flex-col font-poppins">
-
         {/* Top Navigation */}
         <Header />
 
         {/* Main Content */}
         <div className="flex flex-col h-[calc(100vh-4rem)] items-center justify-center px-6 py-2">
-          <div className="flex items-center justify-between px-5 py-3 max-w-[1440px] w-full">
-                <h1 className="text-xl font-bold text-white/90">AI Agents</h1>
-                <div className="flex items-center space-x-2 text-[#DADADD]">
-                  <div className="flex items-center justify-between bg-[#202021] border min-w-[200px] px-3 py-1 h-6 rounded-4xl">
-                    <div className="flex items-center gap-2">
-                      <ArrowUpWideNarrow className="w-4 h-4" />
-                      <span className="text-xs">Workflow AI</span>
-                    </div>
-                    <X className="w-4 h-4" />
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="bg-[#202020] border rounded-2xl h-6 w-12"
-                  >
-                    <SlidersHorizontal className="w-4 h-4" />
-                  </Button>
-                </div>
-              </div>
           {/* Inner curved block */}
-          <div className="flex bg-[#1C1B1B]/50 border max-w-[1440px] w-full rounded-2xl overflow-hidden relative">
+          <div className="flex bg-[#1C1B1B]/50 border w-full rounded-2xl overflow-hidden relative">
             {/* Toggle Button */}
             <Button
               variant="ghost"
               size="icon"
               onClick={() => setAgentCenterOpen(!agentCenterOpen)}
-              className="text-gray-400 hover:text-white right-5 top-1.5 w-7 h-7 absolute z-50 bg-[#313131] rounded-sm grid place-items-center"
+              className="text-gray-400 hover:text-white right-5 top-1.5 w-7 h-7 absolute z-50 bg-card rounded-sm grid place-items-center"
             >
               {agentCenterOpen ? (
                 <X className="w-4 h-4" />
@@ -129,6 +105,28 @@ export default function Dashboard() {
               {/* Main Modal */}
               <div className="flex-1 mt-[2px]">
                 <ScrollArea className="h-[calc(100vh-12rem)]">
+                  <div className="w-full flex items-center justify-between p-6">
+                    <h1 className="text-xl font-bold text-white/90">
+                      AI Agents
+                    </h1>
+                    <div className="flex items-center space-x-2 text-[#DADADD]">
+                      <div className="flex items-center justify-between bg-[#202021] border min-w-[200px] px-3 py-1 h-6 rounded-4xl">
+                        <div className="flex items-center gap-2">
+                          <ArrowUpWideNarrow className="w-4 h-4" />
+                          <span className="text-xs">Workflow AI</span>
+                        </div>
+                        <X className="w-4 h-4" />
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="bg-[#202020] border rounded-2xl h-6 w-12"
+                      >
+                        <SlidersHorizontal className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+
                   {agentData && agentData.length > 0 ? (
                     <>
                       <motion.div
