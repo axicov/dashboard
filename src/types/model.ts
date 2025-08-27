@@ -4,7 +4,7 @@ export interface ModelType {
   name: string;
   description: string;
   readme: string;
-  environmentVars?: Record<string, any>;
+  environmentVars?: string[];
   params: string;
   port: number;
   tags: string | string[];
@@ -13,6 +13,14 @@ export interface ModelType {
   r2Id: string;
   ready: boolean;
   costPerExecution: number;
+  userDeployment: any;
+  userApiKeys: UserApiKey[];
+}
+
+export interface UserApiKey {
+  id: number;
+  key: string;
+  createdAt: string;
 }
 
 export interface Params {

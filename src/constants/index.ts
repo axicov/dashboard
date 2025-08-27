@@ -1,9 +1,22 @@
 import { RowData } from "@/components/dynamic-row";
 
+export const pageMapper = {
+  "/": ["Store", "/"],
+  "/dev": ["Dev Dashboard", "/dev"],
+  "/dev/api": ["Api Keys", "/dev/api"],
+  "/agents": ["My Agents", "/agents"],
+  "/agent": ["Agent Details", "/agent"],
+  "/workflows": ["Workflows", "/workflows"],
+  "/ans": ["ANS", "/ans"],
+  "/stake": ["Stake", "/stake"],
+  "/auth": ["Authentication", "/auth"],
+}
+
 interface SidebarLink {
   name: string;
   icon: string;
   href: string;
+  label: string;
 }
 
 export const sidebarLinks: SidebarLink[] = [
@@ -11,40 +24,38 @@ export const sidebarLinks: SidebarLink[] = [
     name: "Store",
     icon: "Store",
     href: "/",
+    label: "Beta",
   },
   {
     name: "Dev Dashboard",
     icon: "LayoutGrid",
     href: "/dev",
+    label: "Beta",
   },
   {
     name: "My Agents",
     icon: "Bot",
     href: "/agents",
+    label: "Coming Soon",
   },
   {
     name: "Workflows",
     icon: "Workflow",
     href: "https://youtu.be/dQw4w9WgXcQ?si=_uPPGO7sZ_F2UXfE",
+    label: "Coming Soon",
   },
   {
     name: "ANS",
     icon: "ScrollText",
     href: "https://youtu.be/dQw4w9WgXcQ?si=_uPPGO7sZ_F2UXfE",
+    label: "Coming Soon",
   },
   {
     name: "Stake",
     icon: "Settings",
     href: "https://youtu.be/dQw4w9WgXcQ?si=_uPPGO7sZ_F2UXfE",
+    label: "Coming Soon",
   },
-];
-
-export const navigationItems = [
-  { id: "dashboard", label: "Dashboard", icon: "Grid3X3", active: true },
-  { id: "agents", label: "My Agents", icon: "Users", active: false },
-  { id: "workflows", label: "Workflows", icon: "Workflow", active: false },
-  { id: "devlogs", label: "Dev Logs", icon: "Code", active: false },
-  { id: "settings", label: "Settings", icon: "Settings", active: false },
 ];
 
 export const aiModels = [
