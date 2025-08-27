@@ -45,6 +45,7 @@
   --font-inter: var(--font-inter);
   --color-table: oklch(0.2232 0.0016 17.27);
   --color-table-head: hsl(0, 0%, 16%);
+  --color-logo: #ff3e6e;
 }
 
 :root {
@@ -149,6 +150,7 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+  --logo: #ff3e6e;
 }
 
 @layer base {

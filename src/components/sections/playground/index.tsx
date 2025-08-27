@@ -2,38 +2,70 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { ModelType, Params } from "@/types/model";
-import { FileQuestionMark, FileTerminal, PlusCircle } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { ModelType, Params, UserApiKey } from "@/types/model";
+import {
+  FileQuestionMark,
+  FileTerminal,
+  PlusCircle,
+  KeyRound,
+} from "lucide-react";
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 
 const Playground = ({ data: model }: { data: ModelType }) => {
-  const [envFile, setEnvFile] = useState<File | null>(null);
   const [envPairs, setEnvPairs] = useState<{ key: string; value: string }[]>(
     []
   );
-  const [customPrompt, setCustomPrompt] = useState("");
+  const [paramValues, setParamValues] = useState<Record<string, string>>({});
   const [executionContent, setExecutionContent] = useState("");
+  const [params, setParams] = useState<Params>(JSON.parse(model.params));
+  const [loading, setLoading] = useState<boolean>(false);
+  const [selectedApiKey, setSelectedApiKey] = useState<string>("");
+  const [logContent, setLogContent] = useState<string[]>([]);
+
+  // Helper function for API key display formatting
+  const formatApiKeyDisplay = (key: string): string => {
+    if (key.length <= 11) return key;
+    return `${key.substring(0, 8)}...${key.slice(-3)}`;
+  };
 
   // Initialize environment variables from model
   useEffect(() => {
-    const modelEnvPairs = Object.entries(model.environmentVars ?? {}).map(
-      ([key, value]) => ({ key, value })
-    );
+    const modelEnvPairs = model.environmentVars
+      ? model.environmentVars.map((key) => ({ key, value: "" }))
+      : [];
+
     if (modelEnvPairs.length > 0) {
       setEnvPairs(modelEnvPairs);
     }
   }, [model.environmentVars]);
 
-  const handleEnvFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file && file.name.endsWith(".env")) {
-      setEnvFile(file);
-    }
-  };
+  // Initialize parameter values
+  useEffect(() => {
+    const initialValues: Record<string, string> = {};
+    Object.keys(params).forEach((key) => {
+      initialValues[key] = "";
+    });
+    setParamValues(initialValues);
+  }, [params]);
 
-  const addEnvPair = () => {
-    setEnvPairs([...envPairs, { key: "", value: "" }]);
-  };
+  // Auto-select first API key if only one exists
+  useEffect(() => {
+    if (
+      model.userApiKeys &&
+      model.userApiKeys.length === 1 &&
+      !selectedApiKey
+    ) {
+      setSelectedApiKey(model.userApiKeys[0].key);
+    }
+  }, [model.userApiKeys, selectedApiKey]);
 
   const updateEnvPair = (
     index: number,
@@ -45,9 +77,29 @@ const Playground = ({ data: model }: { data: ModelType }) => {
     setEnvPairs(newPairs);
   };
 
-  console.log("mod", model);
+  const handleSave = () => {
+    // Validation: Check API key selection if user has API keys
+    if (model.userApiKeys && model.userApiKeys.length > 0 && !selectedApiKey) {
+      console.error("Please select an API key");
+      return;
+    }
 
-  const params = JSON.parse(model.params) as Params;
+    if (model.userDeployment) {
+      console.log("env", envPairs);
+      console.log("mod", model);
+      console.log("params", paramValues);
+      console.log("selectedApiKey", selectedApiKey);
+      // TODO: Execute workflow with selected API key (Bearer token)
+    } else {
+      console.log("env", envPairs);
+      console.log("mod", model);
+      console.log("params", paramValues);
+      console.log("selectedApiKey", selectedApiKey);
+      // TODO: Deploy first, then execute with selected API key
+    }
+  };
+
+  // const params = JSON.parse(model.params) as Params;
 
   return (
     <>
@@ -72,9 +124,14 @@ const Playground = ({ data: model }: { data: ModelType }) => {
                   <div className="col-span-2 gap-2 flex flex-col">
                     <Textarea
                       placeholder={params[key].description || ""}
-                      value={customPrompt}
+                      value={paramValues[key] || ""}
                       required={params[key].required || false}
-                      onChange={(e) => setCustomPrompt(e.target.value)}
+                      onChange={(e) =>
+                        setParamValues((prev) => ({
+                          ...prev,
+                          [key]: e.target.value,
+                        }))
+                      }
                       className="!bg-transparent"
                     />
                   </div>
@@ -102,14 +159,9 @@ const Playground = ({ data: model }: { data: ModelType }) => {
                     <div className="absolute left-0 h-8 grid place-items-center w-12 rounded-sm top-1/2 transform -translate-y-1/2 text-secondary bg-[#2D2C2C]">
                       Key
                     </div>
-                    <Input
-                      placeholder="CLIENT_KEY"
-                      value={pair.key}
-                      onChange={(e) =>
-                        updateEnvPair(index, "key", e.target.value)
-                      }
-                      className="pl-14 !bg-transparent w-full text-white placeholder-gray-400 border h-8"
-                    />
+                    <div className="pl-14 !bg-transparent w-full text-white h-8 flex items-center border rounded">
+                      {pair.key}
+                    </div>
                   </div>
                   <Input
                     placeholder="Value"
@@ -121,51 +173,70 @@ const Playground = ({ data: model }: { data: ModelType }) => {
                   />
                 </div>
               ))}
-              <Button
+              {/* <Button
                 onClick={addEnvPair}
                 className="bg-[#202020] text-white w-6/12 self-end font-semibold text-xs"
               >
                 <PlusCircle /> Add another
-              </Button>
+              </Button> */}
             </div>
           </div>
-          <div className="text-center text-gray-400">or</div>
+          {/* Select The Api Key */}
           <div className="grid grid-cols-3 gap-5">
-            <div className="">
-              <div className="border border-dashed rounded-lg p-4 text-center">
-                <input
-                  type="file"
-                  accept=".env"
-                  onChange={handleEnvFileChange}
-                  className="hidden"
-                  id="env-upload"
-                />
-                <label
-                  htmlFor="env-upload"
-                  className="cursor-pointer flex flex-col items-center gap-2"
+            <div>
+              <p className="text-white text-sm font-semibold">Api Keys</p>
+              <p className="text-secondary text-xs font-[400] font-inter">
+                Select The Api Key you want to use for your request
+              </p>
+            </div>
+
+            <div className="col-span-2 gap-2 flex flex-col">
+              {model.userApiKeys && model.userApiKeys.length > 0 ? (
+                // Show Select Dropdown
+                <Select
+                  value={selectedApiKey}
+                  onValueChange={setSelectedApiKey}
                 >
-                  <div className="text-gray-400">
-                    {envFile ? (
-                      <span className="text-white">✓ {envFile.name}</span>
-                    ) : (
-                      <div className="flex items-center gap-2">
-                        <div>
-                          <FileTerminal />
-                        </div>
-                        <div className="text-xs">Import .env</div>
-                      </div>
-                    )}
-                  </div>
-                </label>
-              </div>
+                  <SelectTrigger className="!bg-transparent border text-white h-8 w-full">
+                    <SelectValue placeholder="Select API Key for execution" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {model.userApiKeys.map((apiKey) => (
+                      <SelectItem key={apiKey.id} value={apiKey.key}>
+                        {formatApiKeyDisplay(apiKey.key)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              ) : (
+                // Show Create API Key Button
+                <Button
+                  asChild
+                  className="flex items-center justify-center gap-2 h-8 text-white border transition-all duration-200 hover:scale-105"
+                  style={{
+                    background:
+                      "linear-gradient(360deg, #BC113B -57.81%, rgba(86, 8, 27, 0) 100%)",
+                  }}
+                >
+                  <Link href={"/dev/api"}>
+                    <>
+                      <KeyRound className="h-4 w-4" />
+                      Create API Key
+                    </>
+                  </Link>
+                </Button>
+              )}
             </div>
-            <div className="px-2 text-secondary text-[10px] flex items-center">
-              {" "}
-              or paste the .env content above{" "}
-            </div>
-            <div className="flex items-center">
-              <Button className="w-full text-white bg-gradient-to-b from-[#BC113B] to-[#4D2933]">
-                Save
+          </div>
+          {/* <div className="text-center text-gray-400">or</div> */}
+          <div className="grid grid-cols-3  gap-5">
+            <div className="flex items-center col-span-3">
+              <Button
+                className="w-full text-white bg-gradient-to-b from-[#BC113B] to-[#4D2933] hover:from-[#D01542] hover:to-[#5A2E3B] border-2 cursor-pointer transform hover:scale-[1.02] transition-all duration-200 ease-in-out"
+                onClick={handleSave}
+                disabled={model.userApiKeys.length === 0}
+              >
+                {model.userDeployment ? "Execute" : "Save & Execute"}
               </Button>
             </div>
           </div>
@@ -185,19 +256,18 @@ const Playground = ({ data: model }: { data: ModelType }) => {
           )}
         </section>
         {/* Logs */}
-        {/* <div className="text-lg font-semibold">Debug Logs</div>
-      <section className="p-4 bg-card flex flex-col gap-5 rounded-xl font-inter border h-96 relative">
-        <Textarea
-          value={logContent}
-          onChange={(e) => setlogContent(e.target.value)}
-          className="h-full resize-none !bg-transparent border-none focus:ring-0 focus:outline-none"
-        />
-        {!logContent && (
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <FileQuestionMark size={48} className="text-gray-500" />
-          </div>
-        )}
-      </section> */}
+        <div className="text-lg font-semibold">Debug Logs</div>
+        <section className="p-4 bg-card flex flex-col gap-5 rounded-xl font-inter border h-96 relative">
+          <Textarea
+            value={logContent}
+            className="h-full resize-none !bg-transparent border-none focus:ring-0 focus:outline-none"
+          />
+          {!logContent && (
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <FileQuestionMark size={48} className="text-gray-500" />
+            </div>
+          )}
+        </section>
       </Card>
     </>
   );

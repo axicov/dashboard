@@ -40,23 +40,22 @@ export function ReadmeSection({ model }: ReadmeSectionProps) {
         </div>
 
         {/* Environment Variables Section */}
-        {model.environmentVars &&
-          Object.keys(model.environmentVars).length > 0 && (
-            <section>
-              <h3 className="text-lg font-semibold mb-3">
-                Environment Variables
-              </h3>
-              <ul className="space-y-2 text-muted-foreground">
-                {Object.entries(model.environmentVars).map(([key]) => (
-                  <li key={key} className="flex items-center gap-2">
-                    <span className="text-red-400 font-mono">{key}</span>
-                    <span className="text-gray-500">-</span>
-                    <span className="text-xs text-gray-400">configured</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+        {model.environmentVars && model.environmentVars.length > 0 && (
+          <section>
+            <h3 className="text-lg font-semibold mb-3">
+              Environment Variables
+            </h3>
+            <ul className="space-y-2 text-muted-foreground">
+              {model.environmentVars.map((key: string, idx: number) => (
+                <li key={key} className="flex items-center gap-2">
+                  <span className="text-logo font-mono font-semibold bg-[#3A2128] px-2 rounded-md">
+                    {key}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* Parameters Section */}
         {model.params && Object.keys(JSON.parse(model.params)).length > 0 && (
