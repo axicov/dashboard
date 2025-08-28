@@ -72,9 +72,11 @@ function ModelTable({
             <TableRow>
               <TableCell colSpan={6} className="text-center py-12">
                 <div className="flex flex-col items-center gap-4 py-6">
-                  <p className="text-white/60 text-lg">Generate API key to monitor workflows</p>
-                  <Button 
-                    onClick={() => router.push('/dev/api')}
+                  <p className="text-white/60 text-lg">
+                    Start deploying a workflow after creating an API key
+                  </p>
+                  <Button
+                    onClick={() => router.push("/dev/api")}
                     className="bg-[#bc113b] hover:bg-[#b9103a] text-white"
                   >
                     Go to API Settings
@@ -84,77 +86,77 @@ function ModelTable({
             </TableRow>
           ) : (
             workflowData.map((data) => (
-            <TableRow key={data.id}>
-              <TableCell className="font-medium w-80">
-                <div className="p-2 flex flex-col max-w-full">
-                  <p className="text-lg font-semibold text-white">
-                    {data.name}
-                  </p>
-                  <p className="text-sm text-white/60 font-light break-words whitespace-normal mr-16">
-                    {data.description}
-                  </p>
-                </div>
-              </TableCell>
-              <TableCell>{data.runs}</TableCell>
-              <TableCell>{data.deployments}</TableCell>
-              <TableCell>{data.costPerExecution}</TableCell>
-              <TableCell>
-                <div className="w-full flex">
-                  <div
-                    className={`text-sm inline-flex mr-4 rounded-lg justify-center items-center gap-1 p-1 px-2 font-medium capitalize ${getStatusColor(
-                      data.ready
-                    )}`}
-                  >
-                    {data.ready ? (
-                      <Cloud className="h-4 w-4" />
-                    ) : (
-                      <FlameIcon className="h-4 w-4" />
-                    )}
-                    <p className="text-md">
-                      {!data.ready ? "In Review" : "Active"}
+              <TableRow key={data.id}>
+                <TableCell className="font-medium w-80">
+                  <div className="p-2 flex flex-col max-w-full">
+                    <p className="text-lg font-semibold text-white">
+                      {data.name}
+                    </p>
+                    <p className="text-sm text-white/60 font-light break-words whitespace-normal mr-16">
+                      {data.description}
                     </p>
                   </div>
-                </div>
-              </TableCell>
-              <TableCell>
-                <div className="w-full flex justify-end">
-                  <Button
-                    onClick={() =>
-                      showDialog({
-                        title: "Edit Workflow",
-                        description:
-                          "Edit any of the fields for your workflow and then sign a message to confirm",
-                        onClick: async (formData: WorkflowValues) => {
-                          if (
-                            formData.name === data.name &&
-                            formData.description === data.description
-                          ) {
-                            hideDialog();
-                          } else {
-                            await editWorkflow(
-                              data.id.toString(),
-                              formData.name,
-                              formData.description
-                            );
-                          }
-                        },
-                        content: (
-                          <DialogForm
-                            initialData={{
-                              name: data.name,
-                              description: data.description,
-                            }}
-                          />
-                        ),
-                      })
-                    }
-                    className="text-blue-200 bg-transparent cursor-pointer mr-4"
-                  >
-                    <FolderEdit size={16} />
-                  </Button>
-                </div>
-              </TableCell>
-            </TableRow>
+                </TableCell>
+                <TableCell>{data.runs}</TableCell>
+                <TableCell>{data.deployments}</TableCell>
+                <TableCell>{data.costPerExecution}</TableCell>
+                <TableCell>
+                  <div className="w-full flex">
+                    <div
+                      className={`text-sm inline-flex mr-4 rounded-lg justify-center items-center gap-1 p-1 px-2 font-medium capitalize ${getStatusColor(
+                        data.ready
+                      )}`}
+                    >
+                      {data.ready ? (
+                        <Cloud className="h-4 w-4" />
+                      ) : (
+                        <FlameIcon className="h-4 w-4" />
+                      )}
+                      <p className="text-md">
+                        {!data.ready ? "In Review" : "Active"}
+                      </p>
+                    </div>
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <div className="w-full flex justify-end">
+                    <Button
+                      onClick={() =>
+                        showDialog({
+                          title: "Edit Workflow",
+                          description:
+                            "Edit any of the fields for your workflow and then sign a message to confirm",
+                          onClick: async (formData: WorkflowValues) => {
+                            if (
+                              formData.name === data.name &&
+                              formData.description === data.description
+                            ) {
+                              hideDialog();
+                            } else {
+                              await editWorkflow(
+                                data.id.toString(),
+                                formData.name,
+                                formData.description
+                              );
+                            }
+                          },
+                          content: (
+                            <DialogForm
+                              initialData={{
+                                name: data.name,
+                                description: data.description,
+                              }}
+                            />
+                          ),
+                        })
+                      }
+                      className="text-blue-200 bg-transparent cursor-pointer mr-4"
+                    >
+                      <FolderEdit size={16} />
+                    </Button>
+                  </div>
+                </TableCell>
+              </TableRow>
             ))
           )}
         </TableBody>
