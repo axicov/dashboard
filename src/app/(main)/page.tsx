@@ -417,6 +417,7 @@ export default function Dashboard() {
                           ))
                         )}
                       </div>
+                      {/* changes */}
                     </ScrollArea>
                   </div>
                 </motion.div>
