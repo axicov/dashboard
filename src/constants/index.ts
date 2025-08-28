@@ -5,7 +5,7 @@ export const pageMapper = {
   "/dev": ["Dev Dashboard", "/dev"],
   "/dev/api": ["Api Keys", "/dev/api"],
   "/agents": ["My Agents", "/agents"],
-  "/agent": ["Agent Details", "/agent"],
+  "/agent": ["Agent Page", "/agent"],
   "/workflows": ["Workflows", "/workflows"],
   "/ans": ["ANS", "/ans"],
   "/stake": ["Stake", "/stake"],
@@ -14,9 +14,13 @@ export const pageMapper = {
 
 interface SidebarLink {
   name: string;
-  icon: string;
+  icon?: string;
   href: string;
-  label: string;
+  label?: string;
+  sublinks?: {
+    name: string;
+    href: string;
+  }[];
 }
 
 export const sidebarLinks: SidebarLink[] = [
@@ -31,6 +35,12 @@ export const sidebarLinks: SidebarLink[] = [
     icon: "LayoutGrid",
     href: "/dev",
     label: "Beta",
+    sublinks: [
+      {
+      name: "API keys",
+      href: "/dev/api",
+      },
+    ],
   },
   {
     name: "My Agents",
@@ -57,6 +67,7 @@ export const sidebarLinks: SidebarLink[] = [
     label: "Coming Soon",
   },
 ];
+
 
 export const aiModels = [
   {

@@ -1,17 +1,12 @@
 "use client";
 import React, { useState } from "react";
-import { Sidebar, SidebarBody, SidebarLink } from "../ui/sidebar";
-import {
-  IconArrowLeft,
-  IconBrandTabler,
-  IconSettings,
-  IconUserBolt,
-} from "@tabler/icons-react";
-import { motion } from "motion/react";
+import { Sidebar, SidebarBody } from "../ui/sidebar";
+import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import {
   Bot,
+  ChevronRightIcon,
   DiamondPlus,
   DollarSign,
   LayoutGrid,
@@ -46,12 +41,181 @@ const getBadge = (listLabel: string) => {
   return listLabelMap[listLabel];
 };
 
+interface SidebarLinkItemProps {
+  link: any;
+  idx: number;
+  open: boolean;
+  animate: [boolean, React.Dispatch<React.SetStateAction<boolean>>];
+  pathname: string;
+  expandedItems: number[];
+  setExpandedItems: React.Dispatch<React.SetStateAction<number[]>>;
+}
+
+function SidebarLinkItem({ 
+  link, 
+  idx, 
+  open, 
+  animate, 
+  pathname, 
+  expandedItems, 
+  setExpandedItems 
+}: SidebarLinkItemProps) {
+  const isActive = pathname === link.href;
+  const isExpanded = expandedItems.includes(idx);
+  const hasSublinks = link.sublinks && link.sublinks.length > 0;
+
+  const handleMouseEnter = () => {
+    if (hasSublinks && open) {
+      setExpandedItems(prev => prev.includes(idx) ? prev : [...prev, idx]);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (hasSublinks && open) {
+      setExpandedItems(prev => prev.filter(id => id !== idx));
+    }
+  };
+
+  if (!hasSublinks) {
+    return (
+      <Link
+        href={link.href}
+        className="flex items-center justify-start gap-2 w-full group/sidebar py-2 h-8"
+      >
+        {link.icon && getIcon(link.icon)}
+        <motion.span
+          animate={{
+            display: animate[0]
+              ? open
+                ? "flex"
+                : "none"
+              : "inline-block",
+            opacity: animate[0] ? (open ? 1 : 0) : 1,
+          }}
+          className={cn(
+            "text-neutral-700 w-full flex justify-between text-sm group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre !p-0 !m-0",
+            isActive
+              ? "dark:text-white"
+              : "text-white/50 dark:group-hover/sidebar:text-white"
+          )}
+        >
+          {link.name}
+          {link.label && (
+            <Badge
+              className={cn(
+                "border-transparent",
+                getBadge(link.label.toLowerCase())
+              )}
+            >
+              {link.label}
+            </Badge>
+          )}
+        </motion.span>
+      </Link>
+    );
+  }
+
+  return (
+    <div className="space-y-1" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+      <Link
+        href={link.href}
+        className="flex items-center justify-start gap-2 w-full group/sidebar py-2 h-8"
+      >
+        {link.icon && getIcon(link.icon)}
+        <motion.span
+          animate={{
+            display: animate[0]
+              ? open
+                ? "flex"
+                : "none"
+              : "inline-block",
+            opacity: animate[0] ? (open ? 1 : 0) : 1,
+          }}
+          className={cn(
+            "text-neutral-700 w-full flex justify-between items-center text-sm group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre !p-0 !m-0",
+            isActive
+              ? "dark:text-white"
+              : "text-white/50 dark:group-hover/sidebar:text-white"
+          )}
+        >
+          <div className="flex items-center gap-2">
+            {link.name}
+            {link.label && (
+              <Badge
+                className={cn(
+                  "border-transparent",
+                  getBadge(link.label.toLowerCase())
+                )}
+              >
+                {link.label}
+              </Badge>
+            )}
+          </div>
+          {open && (
+            <motion.div 
+              animate={{ rotate: isExpanded ? 90 : 0 }} 
+              transition={{ duration: 0.2, ease: "easeInOut" }}
+            >
+              <ChevronRightIcon className="size-4" />
+            </motion.div>
+          )}
+        </motion.span>
+      </Link>
+
+      <AnimatePresence>
+        {isExpanded && open && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2, ease: "easeInOut" }}
+            className="space-y-1 ml-6 overflow-hidden"
+          >
+            {link.sublinks?.map((sublink: any, index: number) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.2, delay: index * 0.05 }}
+              >
+                <Link
+                  href={sublink.href}
+                  className={cn(
+                    "flex items-center gap-2 w-full py-1 text-sm rounded-md transition-colors duration-200",
+                    pathname === sublink.href
+                      ? "text-white"
+                      : "text-white/40 hover:text-white/70"
+                  )}
+                >
+                  {sublink.icon && getIcon(sublink.icon)}
+                  <span>{sublink.name}</span>
+                  {sublink.label && (
+                    <Badge
+                      className={cn(
+                        "border-transparent",
+                        getBadge(sublink.label.toLowerCase())
+                      )}
+                    >
+                      {sublink.label}
+                    </Badge>
+                  )}
+                </Link>
+              </motion.div>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 export function SidebarComponent({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const pathname = usePathname();
   const links = sidebarLinks;
   const [open, setOpen] = useState(false);
+  const [expandedItems, setExpandedItems] = useState<number[]>([]);
   const animate = useState(true);
   return (
     <div
@@ -70,14 +234,6 @@ export function SidebarComponent({
               </div>
               <Button
                 className="w-full aspect-[5/1] py-4 px-2 text-white transition-all duration-200 cursor-pointer hover:shadow-lg hover:shadow-red-500/25  hover:text-[#DDDDDD] border-red-900 border-2 justify-start bg-transparent"
-                // style={{
-                //   backgroundImage: "url('/primary_button.svg')",
-                //   backgroundSize: "cover",
-                //   backgroundPosition: "center center",
-                // }}
-
-                // className="flex cursor-pointer items-center text-white border-2 border-red-900 justify-center gap-3 px-4 p-2 rounded-lg transition-all duration-200 hover:scale-105 hover:shadow-lg hover:shadow-red-500/25"
-
                 style={{
                   background:
                     "linear-gradient(360deg, #BC113B -57.81%, rgba(86, 8, 27, 0) 100%)",
@@ -94,46 +250,18 @@ export function SidebarComponent({
                 {open && "Main Menu"}
               </div>
               <div className="flex flex-col gap-3">
-                {links.map((link, idx) => {
-                  const isActive = pathname === link.href;
-                  return (
-                    <Link
-                      key={idx}
-                      href={link.href}
-                      className="flex items-center justify-start gap-2 w-full group/sidebar py-2 h-8"
-                    >
-                      {getIcon(link.icon)}
-                      <motion.span
-                        animate={{
-                          display: animate
-                            ? open
-                              ? "flex"
-                              : "none"
-                            : "inline-block",
-                          opacity: animate ? (open ? 1 : 0) : 1,
-                        }}
-                        className={cn(
-                          "text-neutral-700 w-full flex justify-between text-sm group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre inline-block !p-0 !m-0",
-                          isActive
-                            ? "dark:text-white"
-                            : "text-white/50 dark:group-hover/sidebar:text-white"
-                        )}
-                      >
-                        {link.name}
-                        {link.label && (
-                          <Badge
-                            className={cn(
-                              "border-transparent",
-                              getBadge(link.label.toLowerCase())
-                            )}
-                          >
-                            {link.label}
-                          </Badge>
-                        )}
-                      </motion.span>
-                    </Link>
-                  );
-                })}
+                {links.map((link, idx) => (
+                    <SidebarLinkItem 
+                    key={idx} 
+                    link={link} 
+                    idx={idx}
+                    open={open}
+                    animate={animate}
+                    pathname={pathname}
+                    expandedItems={expandedItems}
+                    setExpandedItems={setExpandedItems}
+                  />
+                ))}
               </div>
             </div>
             <div className="px-2 py-4">

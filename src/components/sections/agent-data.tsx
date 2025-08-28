@@ -73,7 +73,7 @@ const AgentData = ({ id }: { id: string }) => {
             height={18}
             className="inline-block"
           />
-          <span className="text-xs">
+          <span className="text-xs text-poppins">
             Model / {agentData?.name || "Loading..."}
           </span>
         </div>

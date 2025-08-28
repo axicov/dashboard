@@ -101,7 +101,7 @@ const Sidebar = () => {
               >
                 <Link href={link.href}>
                   <>
-                    {getIcon(link.icon)}
+                    {link.icon && getIcon(link.icon)}
                     {!sidebarCollapsed && (
                       <span className="ml-2">{link.name}</span>
                     )}

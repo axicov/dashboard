@@ -31,6 +31,8 @@ interface HeaderProps {
   className?: string;
 }
 
+type PageInfo = [string, string]; // [pageName, pageUrl]
+
 export function Header({
   showPageTitle = true,
   showSearch = true,
@@ -53,30 +55,55 @@ export function Header({
     } // by default null
 
     if (!showPageTitle) return null;
-
-    // Breadcrumbs of Navigation in header
-    // Start with the main page extraction
-    const pageList = path.split('/').filter(Boolean); // Remove empty strings
-    // for /dev/api we get ['dev','api']
-    console.log(pageList);
+    const rawPageList = path.split('/');
+    const subIndexPages = ['agent'];
+    let secondSegment: string[] = [];
+    let pageNames: PageInfo[] = [];
     
-    // Page Name retriever
-    let pageNames = [];
+    if (rawPageList.length === 1 || subIndexPages.includes(rawPageList[1])) {
+      secondSegment.push('');
+    }
+    // secondSegment will be the boolean filter of rawPageList || removes root page name
+    rawPageList.filter(Boolean).forEach((page)=>{
+      secondSegment.push(page);
+    });
+    console.log('Second segment (filtered):', secondSegment);
     
-    if (pageList.length === 0) {
-      // Root path "/"
-      pageNames.push(pageMapper['/']);
+    // Push everything else in the pageNames
+    let currentPath = '';
+    
+    // For root path, only show Store
+    if (path === '/') {
+      const basePage = pageMapper['/'] as PageInfo;
+      if (basePage) {
+        pageNames.push(basePage);
+      }
     } else {
-      // Build progressive paths and get their names
-      let currentPath = '';
-      pageList.forEach((page, idx) => {
-        currentPath += `/${page}`;
-        const pageInfo = pageMapper[currentPath as keyof typeof pageMapper];
-        if (pageInfo) {
-          pageNames.push(pageInfo);
+      // Always add the base page (Store) first if we're not on root
+      if (secondSegment.length > 1 || (secondSegment.length === 1 && secondSegment[0] !== '')) {
+        const basePage = pageMapper['/'] as PageInfo;
+        if (basePage) {
+          pageNames.push(basePage);
+        }
+      }
+      
+      secondSegment.forEach((page) => {
+        if(page !== ''){
+          currentPath += `/${page}`;
+          const pageInfo = pageMapper[currentPath as keyof typeof pageMapper] as PageInfo;
+          if (pageInfo) {
+            pageNames.push(pageInfo);
+          }
         }
       });
     }
+    console.log('pagename is',pageNames);
+    console.log('current path is',currentPath)
+    
+    // Create the pageList using pageMapper from the pageNames
+    // The pageList will thus contain a series of page names
+    const pageList = pageNames.map(([pageName]) => pageName);
+    console.log('Page list from pageNames:', pageList);
 
     // Find the base page icon from sidebar links
     let baseIcon = null;
@@ -87,7 +114,7 @@ export function Header({
       return false;
     });
     
-    if (baseLink) {
+    if (baseLink?.icon) {
       baseIcon = getIcon(baseLink.icon);
     }
 
@@ -104,7 +131,7 @@ export function Header({
     }
 
     // Add page names with separators
-    pageNames.forEach(([pageName, pageUrl], index) => {
+    pageNames.forEach(([pageName, pageUrl], index: number) => {
       const isLast = index === pageNames.length - 1;
       
       // Add page name
