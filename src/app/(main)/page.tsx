@@ -20,17 +20,30 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { formatStarred } from "@/lib/utils";
-import { recentAgents } from "@/constants";
 import Link from "next/link";
 import api from "@/utils/api";
 import { useAppKitAccount } from "@reown/appkit/react";
 import { ModelType } from "@/types/model";
 import { Header } from "@/components/navigation/header";
 
+interface DeployedAgent {
+  id: number;
+  workflowId: string;
+  workflowName: string;
+  workflowDescription: string;
+  workflowTags: string;
+  workflowCreator: string;
+  instanceId: string;
+  deployedAt: string;
+  environmentVars: string;
+}
+
 export default function Dashboard() {
   const [agentCenterOpen, setAgentCenterOpen] = useState(false);
 
   const [agentData, setAgentData] = useState<ModelType[]>([]);
+  const [deployedAgents, setDeployedAgents] = useState<DeployedAgent[]>([]);
+  const [loadingDeployedAgents, setLoadingDeployedAgents] = useState(false);
   const { address } = useAppKitAccount();
 
   const fetchModels = async () => {
@@ -54,10 +67,34 @@ export default function Dashboard() {
     }
   };
 
+  const fetchDeployedAgents = async () => {
+    setLoadingDeployedAgents(true);
+    const signature = sessionStorage.getItem("signature");
+
+    try {
+      const { data } = await api.get(`/users/deployed-agents`, {
+        headers: {
+          "X-Auth-Signature": signature,
+          "X-Wallet-Address": address,
+        },
+      });
+
+      if (data.success) {
+        setDeployedAgents(data.data.deployedAgents);
+      }
+    } catch (err) {
+      console.log(err);
+      setDeployedAgents([]);
+    } finally {
+      setLoadingDeployedAgents(false);
+    }
+  };
+
   useEffect(() => {
     console.log(address);
     if (address) {
       fetchModels();
+      fetchDeployedAgents();
     }
   }, [address]);
 
@@ -285,57 +322,100 @@ export default function Dashboard() {
 
                     <ScrollArea className="h-[calc(100vh-16rem)]">
                       <div className="space-y-3 p-2 mb-2">
-                        {recentAgents.map((agent, index) => (
-                          <motion.div
-                            key={agent.id}
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: index * 0.05 }}
-                            className="flex items-center justify-between w-full border rounded-lg backdrop-blur-3xl transition-colors aspect-[26/7]"
-                          >
-                            <div className="flex justify-between p-2 w-full">
-                              <div className="flex flex-col">
-                                <div className="h-8 flex items-center justify-center gap-3 mb-2 w-full">
-                                  <Bot className="w-6 h-6 text-white" />
-                                  <div className="text-sm font-medium text-white">
-                                    {agent.name}
-                                  </div>
-                                </div>
-                                <div className="w-full font-inter">
-                                  <div className="text-xs text-gray-400 mb-1">
-                                    Status :{" "}
-                                    <span
-                                      className={`${
-                                        agent.status === "Running"
-                                          ? "text-green-400"
-                                          : agent.status === "Error"
-                                          ? "text-red-400"
-                                          : "text-yellow-400"
-                                      }`}
-                                    >
-                                      {agent.status}
-                                    </span>
-                                  </div>
-                                  <div className="text-xs text-gray-400">
-                                    Last update :{" "}
-                                    <span className="text-white">
-                                      {agent.lastUpdate}
-                                    </span>
-                                  </div>
-                                </div>
-                              </div>
-                              <div className="relative">
-                                <Button
-                                  variant="default"
-                                  size="icon"
-                                  className="text-gray-200 bg-[#313131] absolute bottom-0 border border-[#393939] right-0 hover:bg-[#313131]"
-                                >
-                                  <Terminal className="w-4 h-4" />
-                                </Button>
-                              </div>
+                        {loadingDeployedAgents ? (
+                          <div className="flex items-center justify-center py-8">
+                            <div className="text-center">
+                              <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-white mx-auto mb-2"></div>
+                              <p className="text-xs text-gray-400">
+                                Loading deployed agents...
+                              </p>
                             </div>
-                          </motion.div>
-                        ))}
+                          </div>
+                        ) : deployedAgents.length === 0 ? (
+                          <div className="text-center py-8">
+                            <Bot className="w-12 h-12 text-gray-500 mx-auto mb-3" />
+                            <p className="text-sm text-gray-400 mb-2">
+                              No agents deployed yet
+                            </p>
+                            <p className="text-xs text-gray-500">
+                              Deploy your first agent to see it here
+                            </p>
+                          </div>
+                        ) : (
+                          deployedAgents.map((agent, index) => (
+                            <Link key={agent.id} href={`/agent/${agent.id}`}>
+                              <motion.div
+                                initial={{ opacity: 0, x: 20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: index * 0.05 }}
+                                className="flex items-center justify-between w-full mb-4 border rounded-lg backdrop-blur-3xl transition-colors p-3"
+                              >
+                                <div className="flex flex-col flex-1">
+                                  <div className="flex items-center gap-3 mb-2">
+                                    <Bot className="w-5 h-5 text-white" />
+                                    <div className="text-sm font-medium text-white truncate">
+                                      {agent.workflowName}
+                                    </div>
+                                  </div>
+
+                                  <div className="text-xs text-gray-400 mb-2 line-clamp-2">
+                                    {agent.workflowDescription}
+                                  </div>
+
+                                  {agent.workflowTags && (
+                                    <div className="flex flex-wrap gap-1 mb-2">
+                                      {JSON.parse(agent.workflowTags)
+                                        .slice(0, 2)
+                                        .map(
+                                          (tag: string, tagIndex: number) => (
+                                            <Badge
+                                              key={tagIndex}
+                                              variant="secondary"
+                                              className="text-[10px] bg-[#3A2128] text-[#FF3E6E] rounded-full px-2 py-0.5"
+                                            >
+                                              {tag.trim()}
+                                            </Badge>
+                                          )
+                                        )}
+                                      {JSON.parse(agent.workflowTags).length >
+                                        2 && (
+                                        <Badge
+                                          variant="secondary"
+                                          className="text-[10px] bg-[#3A2128] text-[#FF3E6E] rounded-full px-2 py-0.5"
+                                        >
+                                          +
+                                          {JSON.parse(agent.workflowTags)
+                                            .length - 2}
+                                        </Badge>
+                                      )}
+                                    </div>
+                                  )}
+
+                                  <div className="flex items-center justify-between text-xs">
+                                    <div className="text-gray-400">
+                                      Deployed:{" "}
+                                      <span className="text-white">
+                                        {new Date(
+                                          agent.deployedAt
+                                        ).toLocaleDateString()}
+                                      </span>
+                                    </div>
+
+                                    <div className="flex items-center gap-2">
+                                      <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        className="h-6 w-6 text-gray-200 bg-[#313131] border border-[#393939] hover:bg-[#313131]"
+                                      >
+                                        <Terminal className="w-3 h-3" />
+                                      </Button>
+                                    </div>
+                                  </div>
+                                </div>
+                              </motion.div>
+                            </Link>
+                          ))
+                        )}
                       </div>
                     </ScrollArea>
                   </div>
