@@ -16,14 +16,11 @@ export default async function AgentPage({ params }: PageProps) {
   }
 
   return (
-    <div className="h-screen w-full flex flex-col items-center bg-background font-poppins text-foreground">
-      <Header 
-        showSearch={false}
-      />
+    <div className="h-screen w-full bg-background relative font-poppins text-foreground">
+      <Header />
 
-      <div className="m-4 border rounded-2xl overflow-hidden bg-transparent max-h-[calc(100vh-5rem)] w-full max-w-[1440px] backdrop-blur-xs relative">
-        <div className="absolute inset-0 bg-gradient-to-b w-40 rounded-full aspect-[1/2] from-[#FD356EA0] to-[#BC113BA0] -z-10 top-6/12 left-6/12 -translate-x-6/12 -translate-y-6/12 blur-3xl" />
-
+      <div className="absolute inset-0 bg-gradient-to-b w-40 rounded-full aspect-[1/2] from-[#FD356EA0] to-[#BC113BA0] z-10 top-6/12 left-6/12 -translate-x-6/12 -translate-y-6/12 blur-3xl" />
+      <div className="mx-4 mb-4 border rounded-2xl overflow-hidden bg-card/30 max-h-[calc(100vh-5rem)] z-20 backdrop-blur-3xl relative">
         <AgentData id={id} />
       </div>
     </div>

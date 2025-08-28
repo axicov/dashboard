@@ -28,13 +28,11 @@ export const sidebarLinks: SidebarLink[] = [
     name: "Store",
     icon: "Store",
     href: "/",
-    label: "Beta",
   },
   {
     name: "Dev Dashboard",
     icon: "LayoutGrid",
     href: "/dev",
-    label: "Beta",
     sublinks: [
       {
       name: "API keys",
