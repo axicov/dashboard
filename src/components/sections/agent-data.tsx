@@ -102,13 +102,6 @@ const AgentData = ({ id }: { id: string }) => {
                 </div>
                 <div className="flex items-center gap-4 text-sm text-muted-foreground mb-3">
                   <div className="flex items-center gap-2">
-                    {/* <Image
-                    src={agentData.creator}
-                    alt="Creator Avatar"
-                    width={16}
-                    height={16}
-                    className="inline-block rounded-full mr-1"
-                  /> */}
                     <span className="text-xs font-[400]">
                       {typeof agentData?.creator === "object"
                         ? (agentData?.creator as any)?.wallet
@@ -179,7 +172,7 @@ const AgentData = ({ id }: { id: string }) => {
                 )}
               </TabsContent>
 
-              <TabsContent value="playground" className="mt-6 bg-transparent">
+              <TabsContent value="playground" className="pt-6 border-t bg-transparent">
                 {/* Playground */}
                 {agentData && (
                   <div className="flex w-full justify-evenly gap-6">
