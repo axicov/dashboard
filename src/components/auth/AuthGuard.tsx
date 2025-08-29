@@ -24,10 +24,6 @@ export const AuthGuard = ({ children, fallback }: AuthGuardProps) => {
     if (!isLoading && !isAuthenticated && status !== "connecting") {
       router.push("/auth");
     }
-
-    if (status === "connected" && !isAuthenticated) {
-      router.push("/auth");
-    }
   }, [isAuthenticated, isLoading, router]);
 
   // Show loading spinner while checking auth
