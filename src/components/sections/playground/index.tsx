@@ -117,7 +117,7 @@ const Playground = ({ data: model }: { data: ModelType }) => {
   };
 
   const executeWorkflow = async (deploymentId: string) => {
-    addLog("📤 Sending request to agent...");
+    addLog("Sending request to agent...");
     try {
       if (!loading) {
         setLoading(true);
@@ -129,11 +129,11 @@ const Playground = ({ data: model }: { data: ModelType }) => {
           headers: { Authorization: `Bearer ${selectedApiKey}` },
         }
       );
-      addLog("✅ Request handled successfully");
+      addLog("Request handled successfully");
       setExecutionContent(JSON.stringify(response.data.data, null, 2));
     } catch (error: any) {
       addLog(
-        `❌ Execution failed: ${error.response?.data?.message || error.message}`
+        `Execution failed: ${error.response?.data?.message || error.message}`
       );
       throw error;
     }
@@ -143,14 +143,14 @@ const Playground = ({ data: model }: { data: ModelType }) => {
     // Check required params
     for (const [key, config] of Object.entries(params)) {
       if (config.required && !paramValues[key]?.trim()) {
-        addLog(`❌ Missing required parameter: ${key}`);
+        addLog(`Missing required parameter: ${key}`);
         return false;
       }
     }
 
     // Check API key selection
     if (model.userApiKeys?.length > 0 && !selectedApiKey) {
-      addLog("❌ Please select an API key");
+      addLog("Please select an API key");
       return false;
     }
 
@@ -186,7 +186,7 @@ const Playground = ({ data: model }: { data: ModelType }) => {
   ]);
 
   const deployWorkflow = async (): Promise<string> => {
-    addLog("🚀 Creating deployment in isolated space...");
+    addLog("reating deployment in isolated space...");
 
     return new Promise((resolve, reject) => {
       const timestamp = Date.now();
@@ -219,11 +219,11 @@ const Playground = ({ data: model }: { data: ModelType }) => {
             setIsDeployed(true);
             setDeploymentEnvVars([...envPairs]); // Lock current env vars
 
-            addLog("✅ Deployment created successfully");
+            addLog("Deployment created successfully");
             hideDialog();
             resolve(newDeploymentId);
           } catch (error: any) {
-            addLog(`❌ Deployment failed: ${error.message}`);
+            addLog(`Deployment failed: ${error.message}`);
             hideDialog();
             reject(error);
           }
@@ -259,7 +259,7 @@ const Playground = ({ data: model }: { data: ModelType }) => {
         await executeWorkflow(currentDeploymentId!);
       }
     } catch (error: any) {
-      addLog(`💥 Operation failed: ${error.message}`);
+      addLog(`Operation failed: ${error.message}`);
     } finally {
       setLoading(false);
     }
@@ -348,7 +348,7 @@ const Playground = ({ data: model }: { data: ModelType }) => {
               ))}
               {isDeployed && (
                 <p className="text-yellow-400 text-xs mt-1">
-                  🔒 Environment variables locked after deployment
+                  Environment variables locked after deployment
                 </p>
               )}
               {/* <Button
