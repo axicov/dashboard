@@ -33,8 +33,8 @@ export const AuthGuard = ({ children, fallback }: AuthGuardProps) => {
         <div className="flex-1 mt-10 flex items-center justify-center bg-background">
           <div className="flex flex-col items-center gap-4">
             <Loader2 className="h-8 w-8 animate-spin text-primary" />
-            <p className="text-sm text-muted-foreground">
-              Checking authentication...
+            <p className="text-md font-semibold text-muted-foreground">
+              Good things take time...
             </p>
           </div>
         </div>
