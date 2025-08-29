@@ -128,9 +128,7 @@ const ApiKeys = () => {
   return (
     <div className="h-auto w-full bg-background font-poppins text-foreground px-6">
       <div className="flex items-center justify-between py-3">
-        <h1 className="text-lg font-poppins font-semibold text-white/90">
-          Api Keys
-        </h1>
+        <div></div>
         <div className="flex items-center space-x-2 text-[#DADADD]">
           {/* <div className="flex items-center justify-between bg-[#202021] border min-w-[200px] px-3 py-1 rounded-4xl">
             <div className="flex items-center gap-2 p-1">

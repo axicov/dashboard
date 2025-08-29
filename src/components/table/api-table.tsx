@@ -11,7 +11,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "../ui/button";
-import { Copy, Trash2, Check } from "lucide-react";
+import { Copy, Trash2, Check, KeyRound } from "lucide-react";
 import { useDialog } from "@/components/providers/dialog-provider";
 
 const ApiTable = ({
@@ -26,7 +26,6 @@ const ApiTable = ({
 
   return (
     <div className="mb-4 border rounded-2xl overflow-hidden backdrop-blur-xs relative">
-      {data.length > 0 ? (
         <Table className="bg-table/60">
           <TableHeader>
             <TableRow className="bg-table-head">
@@ -41,26 +40,57 @@ const ApiTable = ({
               </TableHead>
             </TableRow>
           </TableHeader>
+          {data.length === 0 ? (
           <TableBody>
-            {data.map((data, idx) => (
-              <TableRow key={data.id}>
+            <TableRow>
+              <TableCell colSpan={5} className="text-center py-12">
+                <div className="flex flex-col items-center gap-4 py-6">
+                  <p className="text-white/60 text-lg">
+                    Start deploying a workflow after creating an API key
+                  </p>
+                  <Button
+                    className="flex cursor-pointer items-center text-white border-2 border-red-900 justify-center gap-3 px-4 p-2 rounded-lg transition-all duration-200 hover:scale-105 hover:shadow-lg hover:shadow-red-500/25"
+                    // onClick={() => {
+                    //   showDialog({
+                    //     title: "Create an Api Key",
+                    //     description:
+                    //       "You are going to create an api key for which you'll have to sign a message",
+                    //     onClick: () => createApiKey(),
+                    //   });
+                    // }}
+                    style={{
+                      background:
+                        "linear-gradient(360deg, #BC113B -57.81%, rgba(86, 8, 27, 0) 100%)",
+                    }}
+                  >
+                    <KeyRound className="text-white h-4 aspect-square" />
+                    <p>Create Api Key</p>
+                  </Button>
+                </div>
+              </TableCell>
+            </TableRow>
+          </TableBody>
+          ) : (
+          <TableBody>
+            {data.map((apiKey , idx : number) => (
+              <TableRow key={apiKey.id}>
                 <TableCell className="font-medium text-center">
                   <div className="p-2 flex flex-col">{idx + 1}</div>
                 </TableCell>
 
                 <TableCell>
                   <span className="font-mono text-sm">
-                    {data.key
-                      ? `${data.key.toString().slice(0, 8)}${".".repeat(
+                    {apiKey.key
+                      ? `${apiKey.key.slice(0, 8)}${".".repeat(
                           17
-                        )}${data.key.toString().slice(-5)}`
+                        )}${apiKey.key.slice(-5)}`
                       : ""}
                   </span>
                 </TableCell>
 
                 <TableCell>
                   <span className="text-white/90 font-medium text-sm">
-                    {new Date(data.createdAt).toLocaleDateString("en-US", {
+                    {new Date(apiKey.createdAt).toLocaleDateString("en-US", {
                       month: "short",
                       day: "numeric",
                       year: "numeric",
@@ -70,7 +100,7 @@ const ApiTable = ({
 
                 <TableCell>
                   <span className="text-white/60 text-sm font-poppins">
-                    {new Date(data.createdAt).toLocaleTimeString("en-US", {
+                    {new Date(apiKey.createdAt).toLocaleTimeString("en-US", {
                       hour: "2-digit",
                       minute: "2-digit",
                       hour12: true,
@@ -84,14 +114,14 @@ const ApiTable = ({
                       variant={"outline"}
                       className="group cursor-pointer"
                       onClick={() => {
-                        if (data.key) {
-                          navigator.clipboard.writeText(data.key.toString());
-                          setCopiedKey(data.key.toString());
+                        if (apiKey.key) {
+                          navigator.clipboard.writeText(apiKey.key);
+                          setCopiedKey(apiKey.key);
                           setTimeout(() => setCopiedKey(null), 2000);
                         }
                       }}
                     >
-                      {copiedKey === data.key?.toString() ? (
+                      {copiedKey === apiKey.key ? (
                         <Check size={16} className="text-green-400" />
                       ) : (
                         <Copy
@@ -106,7 +136,7 @@ const ApiTable = ({
                           title: "Delete Api Key",
                           description:
                             "This will require a signature, after signing the message your api key will be deleted",
-                          onClick: () => deleteApiKey(data.id),
+                          onClick: () => deleteApiKey(apiKey.id),
                         });
                       }}
                       className="rounded-md group bg-primary cursor-pointer text-white"
@@ -121,12 +151,8 @@ const ApiTable = ({
               </TableRow>
             ))}
           </TableBody>
+          )}
         </Table>
-      ) : (
-        <div className="w-full bg-table p-4">
-          <p>Create an api key to get started</p>
-        </div>
-      )}
     </div>
   );
 };

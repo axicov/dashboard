@@ -14,6 +14,7 @@ import {
   ArrowUpWideNarrow,
   SquareDashedKanban,
   CalendarRange,
+  DiamondPlus,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -108,7 +109,7 @@ export default function Dashboard() {
         {/* Main Content */}
         <div className="flex flex-col h-[calc(100vh-4rem)] items-center justify-center px-6 py-2">
           {/* Inner curved block */}
-          <div className="flex bg-[#1C1B1B]/50 border w-full rounded-2xl overflow-hidden relative">
+          <div className="flex bg-[#1C1B1B]/50 border h-full w-full rounded-2xl overflow-hidden relative">
             {/* Toggle Button */}
             <Button
               variant="ghost"
@@ -271,11 +272,29 @@ export default function Dashboard() {
                       </motion.div>
                     </>
                   ) : (
-                    <>
-                      <div className="p-4">
-                        No agents are currently present in the marketplace
-                      </div>
-                    </>
+                    <div className="flex flex-col items-center gap-4 py-6">
+                      <p className="text-white/60 text-lg">
+                        No new workflows are deployed yet
+                      </p>
+                      <Button
+                        className="flex cursor-pointer items-center text-white border-2 border-red-900 justify-center gap-3 px-4 p-2 rounded-lg transition-all duration-200 hover:scale-105 hover:shadow-lg hover:shadow-red-500/25"
+                        // onClick={() => {
+                        //   showDialog({
+                        //     title: "Create an Api Key",
+                        //     description:
+                        //       "You are going to create an api key for which you'll have to sign a message",
+                        //     onClick: () => createApiKey(),
+                        //   });
+                        // }}
+                        style={{
+                          background:
+                            "linear-gradient(360deg, #BC113B -57.81%, rgba(86, 8, 27, 0) 100%)",
+                        }}
+                      >
+                        <DiamondPlus className="text-white h-4 aspect-square" />
+                        <p>Create Workflow</p>
+                      </Button>
+                    </div>
                   )}
                 </ScrollArea>
               </div>
@@ -288,7 +307,7 @@ export default function Dashboard() {
                   animate={{ x: 0, opacity: 1 }}
                   exit={{ x: 320, opacity: 0 }}
                   transition={{ duration: 0.3, ease: "easeInOut" }}
-                  className="lg:w-[25%] md:w-[30%] bg-[#1C1B1BB2] border-l backdrop-blur-3xl relative max-h-screen"
+                  className="lg:w-[25%] md:w-[30%] bg-[#1C1B1BB2] border-l backdrop-blur-3xl relative"
                 >
                   <div className="absolute bottom-0 right-0 h-[200px] w-[200px] bg-radial from-[#FFAE4C]/50 to-[#BC113B]/10 blur-2xl pointer-events-none" />
                   <div className="h-10 flex items-center justify-between py-2 px-4 border-b bg-[#29292961] backdrop-blur-xl">

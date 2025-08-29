@@ -63,7 +63,6 @@ export function Header({
     if (rawPageList.length === 1 || subIndexPages.includes(rawPageList[1])) {
       secondSegment.push('');
     }
-    // secondSegment will be the boolean filter of rawPageList || removes root page name
     rawPageList.filter(Boolean).forEach((page)=>{
       secondSegment.push(page);
     });
@@ -73,30 +72,20 @@ export function Header({
     let currentPath = '';
     
     // For root path, only show Store
-    if (path === '/') {
+    if (path === '/' || secondSegment.includes('')) {
       const basePage = pageMapper['/'] as PageInfo;
-      if (basePage) {
-        pageNames.push(basePage);
-      }
-    } else {
-      // Always add the base page (Store) first if we're not on root
-      if (secondSegment.length > 1 || (secondSegment.length === 1 && secondSegment[0] !== '')) {
-        const basePage = pageMapper['/'] as PageInfo;
-        if (basePage) {
-          pageNames.push(basePage);
-        }
-      }
-      
-      secondSegment.forEach((page) => {
-        if(page !== ''){
-          currentPath += `/${page}`;
-          const pageInfo = pageMapper[currentPath as keyof typeof pageMapper] as PageInfo;
-          if (pageInfo) {
-            pageNames.push(pageInfo);
-          }
-        }
-      });
+      if (basePage) pageNames.push(basePage);
     }
+      
+    secondSegment.forEach((page) => {
+      if(page !== ''){
+        currentPath += `/${page}`;
+        const pageInfo = pageMapper[currentPath as keyof typeof pageMapper] as PageInfo;
+        if (pageInfo) {
+          pageNames.push(pageInfo);
+        }
+      }
+    });
     console.log('pagename is',pageNames);
     console.log('current path is',currentPath)
     
