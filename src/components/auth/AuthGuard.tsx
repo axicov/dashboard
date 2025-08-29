@@ -17,15 +17,14 @@ export const AuthGuard = ({ children, fallback }: AuthGuardProps) => {
   const { status } = useAppKitAccount();
 
   useEffect(() => {
-    console.log(status, isAuthenticated);
+    console.log(status === "connected" && !isAuthenticated);
+    if (status === "connected" && !isAuthenticated) {
+      router.push("/auth");
+    }
   }, [status, isAuthenticated]);
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated && status !== "connecting") {
-      router.push("/auth");
-    }
-
-    if (status === "connected" && !isAuthenticated) {
       router.push("/auth");
     }
   }, [isAuthenticated, isLoading, router]);
