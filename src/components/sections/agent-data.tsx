@@ -124,22 +124,22 @@ const AgentData = ({ id }: { id: string }) => {
                       <Globe className="w-3 aspect-square inline-block" />
                     </Link>
                   </div>
-                  <div className="flex flex-col w-1 h-1 bg-[#9A9A9A] rounded-full" />
+                  {/* <div className="flex flex-col w-1 h-1 bg-[#9A9A9A] rounded-full" />
                   <span className="flex items-center text-gray-400">
                     <Star className="w-4 h-4 mr-2" />
                     <span className="">
                       {formatStarred(agentData?.runs || 0)}
                     </span>
-                  </span>
+                  </span> */}
                 </div>
                 <p className="text-muted-foreground max-w-lg font-inter text-sm">
                   {agentData?.description}
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <Button className="bg-transparent border text-xs gap-2 text-white">
+                {/* <Button className="bg-transparent border text-xs gap-2 text-white">
                   <Star /> <span className="text-xs font-inter">Star</span>
-                </Button>
+                </Button> */}
                 <Button
                   className="text-white aspect-[73/16]"
                   style={{
@@ -156,7 +156,7 @@ const AgentData = ({ id }: { id: string }) => {
             {/* Tabs */}
             <Tabs defaultValue="readme" className="w-full p-4 gap-0">
               <TabsList className="grid w-full max-w-md grid-cols-2 bg-transparent p-0">
-                <TabsTrigger value="readme">[ README ]</TabsTrigger>
+                <TabsTrigger value="readme">README</TabsTrigger>
                 <TabsTrigger value="playground">Playground</TabsTrigger>
               </TabsList>
 

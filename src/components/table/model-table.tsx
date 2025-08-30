@@ -18,6 +18,43 @@ import { Textarea } from "../ui/textarea";
 import { useState, forwardRef, useImperativeHandle } from "react";
 import { useRouter } from "next/navigation";
 
+// Date formatting utility functions
+const formatDateOnly = (dateString: string): string => {
+  const date = new Date(dateString);
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  });
+};
+
+const getTimeAgo = (dateString: string): string => {
+  const now = new Date();
+  const updatedDate = new Date(dateString);
+  const diffInMilliseconds = now.getTime() - updatedDate.getTime();
+  
+  const seconds = Math.floor(diffInMilliseconds / 1000);
+  const minutes = Math.floor(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  const days = Math.floor(hours / 24);
+  const months = Math.floor(days / 30);
+  const years = Math.floor(days / 365);
+
+  if (years >= 1) {
+    return `${years} ${years === 1 ? 'year' : 'years'}`;
+  } else if (months >= 2) {
+    return `${months} ${months === 1 ? 'month' : 'months'}`;
+  } else if (days >= 2) {
+    return `${days} ${days === 1 ? 'day' : 'days'}`;
+  } else if (hours >= 2) {
+    return `${hours} ${hours === 1 ? 'hour' : 'hours'}`;
+  } else if (minutes >= 2) {
+    return `${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`;
+  } else {
+    return `${seconds <= 0 ? 1 : seconds} ${seconds === 1 ? 'second' : 'seconds'}`;
+  }
+};
+
 interface WorkflowValues {
   name: string;
   description: string;
@@ -58,9 +95,9 @@ function ModelTable({
               <div className="px-2">Model Info</div>
             </TableHead>
 
-            <TableHead className=" text-white/60">Executions</TableHead>
             <TableHead className=" text-white/60">Deployments</TableHead>
-            <TableHead className=" text-white/60">Cost</TableHead>
+            <TableHead className=" text-white/60">Created At</TableHead>
+            <TableHead className=" text-white/60">Updated At</TableHead>
             <TableHead className="text-white/60">Status</TableHead>
             <TableHead className="text-right">
               <p className="mr-4 text-white/60">Actions</p>
@@ -89,7 +126,7 @@ function ModelTable({
               <TableRow key={data.id}>
                 <TableCell className="font-medium w-80">
                   <div className="p-2 flex flex-col max-w-full">
-                    <p className="text-lg font-semibold text-white">
+                    <p className="text-lg font-semibold text-white truncate">
                       {data.name}
                     </p>
                     <p className="text-sm text-white/60 font-light break-words whitespace-normal mr-16">
@@ -97,9 +134,9 @@ function ModelTable({
                     </p>
                   </div>
                 </TableCell>
-                <TableCell>{data.runs}</TableCell>
                 <TableCell>{data.deployments}</TableCell>
-                <TableCell>{data.costPerExecution}</TableCell>
+                <TableCell>{formatDateOnly(data.createdAt)}</TableCell>
+                <TableCell>{getTimeAgo(data.updatedAt)} ago</TableCell>
                 <TableCell>
                   <div className="w-full flex">
                     <div

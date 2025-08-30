@@ -44,16 +44,16 @@ export function ReleasesSection({ model }: ReleasesSectionProps) {
     <Card className="p-4 flex-1 bg-card gap-4">
       <div className="flex items-center gap-3">
         <div className="text-xl font-bold">RELEASES</div>
-        <Badge
+        {/* <Badge
           variant="secondary"
           className="text-xs bg-[#818B981F] rounded-xl pt-1"
         >
           {modelReleases.length}
-        </Badge>
+        </Badge> */}
       </div>
       {/* Releases List */}
       <div className="flex flex-col gap-4">
-        {modelReleases.map((release, index) => (
+        {/* {modelReleases.map((release, index) => (
           <section
             key={index}
             className="p-4 bg-card flex flex-col gap-5 rounded-xl font-inter border"
@@ -92,7 +92,19 @@ export function ReleasesSection({ model }: ReleasesSectionProps) {
               </ul>
             </div>
           </section>
-        ))}
+        ))} */}
+
+        <div className="flex items-center justify-center py-16">
+          <div className="text-center">
+            <p className="text-2xl font-bold text-muted-foreground mb-2">
+              Coming Very Soon
+            </p>
+            <p className="text-sm text-muted-foreground/70">
+              Release information will be available here
+            </p>
+          </div>
+        </div>
+        
       </div>
     </Card>
   );
