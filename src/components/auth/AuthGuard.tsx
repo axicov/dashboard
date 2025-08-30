@@ -17,10 +17,6 @@ export const AuthGuard = ({ children, fallback }: AuthGuardProps) => {
   const { status } = useAppKitAccount();
 
   useEffect(() => {
-    console.log(status === "connected" && !isAuthenticated);
-  }, [status, isAuthenticated]);
-
-  useEffect(() => {
     if (!isLoading && !isAuthenticated && status !== "connecting") {
       router.push("/auth");
     }
@@ -40,11 +36,6 @@ export const AuthGuard = ({ children, fallback }: AuthGuardProps) => {
         </div>
       )
     );
-  }
-
-  // Don't render anything if not authenticated (redirect will happen)
-  if (!isAuthenticated) {
-    return null;
   }
 
   return <>{children}</>;

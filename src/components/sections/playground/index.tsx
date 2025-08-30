@@ -435,7 +435,7 @@ const Playground = ({ data: model }: { data: ModelType }) => {
             </div>
           ) : (
             <div className="text-md text-green-300">
-              <pre>{JSON.stringify(JSON.parse(executionContent), null, 2)}</pre>
+              <pre className="whitespace-pre-wrap break-words overflow-wrap-anywhere">{JSON.stringify(JSON.parse(executionContent), null, 2)}</pre>
             </div>
           )}
         </section>
