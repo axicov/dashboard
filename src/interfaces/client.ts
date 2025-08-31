@@ -8,11 +8,22 @@ export interface DialogData {
 }
 
 export interface SingleWorkflowData {
+  id: number;
   name: string;
   description: string;
   costPerExecution: number;
-  runs: number;
-  ready: boolean;
-  id: number;
+  createdAt: string;
+  creator: string;
   deployments: number;
+  environmentVars: string;
+  params: string;
+  port: number;
+  r2Id: string;
+  readme: string;
+  ready: boolean;
+  runs: number;
+  snapshotId: string;
+  stars: number;
+  tags: string;
+  updatedAt: string;
 }

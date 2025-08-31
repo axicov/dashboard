@@ -35,7 +35,7 @@ type PageInfo = [string, string]; // [pageName, pageUrl]
 
 export function Header({
   showPageTitle = true,
-  showSearch = true,
+  showSearch = false,
   showAccountButton = true,
   rightSection,
   customTitle,

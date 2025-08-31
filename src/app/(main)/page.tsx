@@ -168,11 +168,11 @@ export default function Dashboard() {
                   {agentData && agentData.length > 0 ? (
                     <>
                       <motion.div
-                        className="grid gap-6 px-6 grid-cols-[repeat(auto-fit,minmax(150px,1fr))] sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] lg:grid-cols-[repeat(auto-fit,minmax(300px,1fr))]"
+                        className="grid gap-6 px-6 grid-cols-[repeat(auto-fit,minmax(200px,1fr))] sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] lg:grid-cols-[repeat(auto-fit,minmax(420px,1fr))]"
                         animate={{
                           gridTemplateColumns: !agentCenterOpen
-                            ? "repeat(auto-fit, minmax(300px, 1fr))"
-                            : "repeat(auto-fit, minmax(280px, 1fr))",
+                            ? "repeat(auto-fit, minmax(420px, 1fr))"
+                            : "repeat(auto-fit, minmax(330px, 1fr))",
                         }}
                         transition={{ duration: 0.3, ease: "easeInOut" }}
                       >
@@ -183,11 +183,11 @@ export default function Dashboard() {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: model.id * 0.1 }}
                           >
-                            <Link href={`/agent/${model.id}`}>
+                            <Link href={`/agent/${model.id}`} className="w-[30vw]">
                               <Card className="bg-[#29292961] w-full flex flex-col justify-between h-full">
                                 <CardHeader className="flex flex-col gap-4">
                                   <div className="flex items-center justify-between h-8 w-full">
-                                    <h3 className="text-2xl font-poppins font-bold text-white truncate">
+                                    <h3 className="text-2xl pr-4 font-poppins font-bold text-white truncate">
                                       {model.name}
                                     </h3>
 
@@ -213,56 +213,34 @@ export default function Dashboard() {
                                 <CardContent className="flex flex-col gap-">
                                   <div className="flex flex-wrap gap-2 py-2">
                                     {model.tags &&
-                                      JSON.parse(model.tags as string).map(
-                                        (tag: string, index: number) => (
-                                          <Badge
-                                            key={index}
-                                            variant="secondary"
-                                            className="text-xs bg-[#3A2128] text-[#FF3E6E] rounded-full"
-                                          >
-                                            {tag.trim()}
-                                          </Badge>
-                                        )
-                                      )}
-                                  </div>
-                                  <div className="flex items-center gap-3 text-sm py-2 border-t justify-between">
-                                    <div className="flex items-center space-x-2 text-gray-400">
-                                      {/* <Image
-                                  src={model.status.imageUrl}
-                                  alt={model.status.name}
-                                  width={20}
-                                  height={20}
-                                  className="rounded-full w-5 h-5"
-                                />
-                                <span>{model.status.name}</span> */}
-                                      {/* <div className="flex items-center space-x-2">
-                                  <Link
-                                    href={model.status.xUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className=""
-                                  >
-                                    <FaXTwitter className="w-4 h-4" />
-                                  </Link>{" "}
-                                  <Link
-                                    href={model.status.webUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className=""
-                                  >
-                                    <Globe className="w-4 aspect-square inline-block" />
-                                  </Link>
-                                </div> */}
-                                    </div>
-                                    <div className="flex items-center justify-center">
-                                      {/* <div className="h-0.5 w-0.5 bg-gray-400 rounded-full" /> */}
-                                      <div className="flex items-center text-gray-400">
-                                        <Star className="w-4 h-4 mr-2" />
-                                        <span className="">
-                                          {formatStarred(model.runs)}
-                                        </span>
-                                      </div>
-                                    </div>
+                                      (() => {
+                                        const tags = JSON.parse(model.tags as string);
+                                        const maxTag = 5;
+                                        const visibleTags = tags.slice(0, maxTag);
+                                        const remainingCount = tags.length - maxTag;
+                                        
+                                        return (
+                                          <>
+                                            {visibleTags.map((tag: string, index: number) => (
+                                              <Badge
+                                                key={index}
+                                                variant="secondary"
+                                                className="text-xs bg-[#3A2128] text-[#FF3E6E] rounded-full"
+                                              >
+                                                {tag.trim()}
+                                              </Badge>
+                                            ))}
+                                            {remainingCount > 0 && (
+                                              <Badge
+                                                variant="secondary"
+                                                className="text-xs bg-[#3A2128] text-[#FF3E6E] rounded-full"
+                                              >
+                                                +{remainingCount} more
+                                              </Badge>
+                                            )}
+                                          </>
+                                        );
+                                      })()}
                                   </div>
                                 </CardContent>
                               </Card>

@@ -242,4 +242,16 @@
   .button {
     @apply bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors;
   }
+
+  /* Tab Trigger Square Brackets - Opacity Control */
+  [data-slot="tabs-trigger"] > span > span:first-child,
+  [data-slot="tabs-trigger"] > span > span:last-child {
+    opacity: 0 !important;
+    transition: opacity 0.2s ease-in-out;
+  }
+  
+  [data-slot="tabs-trigger"][data-state="active"] > span > span:first-child,
+  [data-slot="tabs-trigger"][data-state="active"] > span > span:last-child {
+    opacity: 1 !important;
+  }
 }

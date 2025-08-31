@@ -36,6 +36,7 @@ function TabsList({
 
 function TabsTrigger({
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
   return (
@@ -46,7 +47,13 @@ function TabsTrigger({
         className
       )}
       {...props}
-    />
+    >
+      <span className="flex">
+        <span>{"["}</span>
+        {children}
+        <span>{"]"}</span>
+      </span>
+    </TabsPrimitive.Trigger>
   );
 }
 
