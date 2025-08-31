@@ -107,22 +107,6 @@ const AgentData = ({ id }: { id: string }) => {
                         ? (agentData?.creator as any)?.wallet
                         : agentData?.creator}
                     </span>
-                    <Link
-                      href={agentData?.creator || "#"}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className=""
-                    >
-                      <FaXTwitter className="w-3 h-3" />
-                    </Link>
-                    <Link
-                      href={agentData?.creator || "#"}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className=""
-                    >
-                      <Globe className="w-3 aspect-square inline-block" />
-                    </Link>
                   </div>
                   {/* <div className="flex flex-col w-1 h-1 bg-[#9A9A9A] rounded-full" />
                   <span className="flex items-center text-gray-400">

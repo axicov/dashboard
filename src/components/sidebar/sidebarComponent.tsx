@@ -232,8 +232,9 @@ export function SidebarComponent({
               <div className="text-xs text-white/50 uppercase h-6 pt-2 tracking-wider">
                 {open && "Create Agent"}
               </div>
-              <Button
-                className="w-full aspect-[5/1] py-4 px-2 text-white transition-all duration-200 cursor-pointer hover:shadow-lg hover:shadow-red-500/25  hover:text-[#DDDDDD] border-red-900 border-2 justify-start bg-transparent"
+              <Link
+                href={"https://axicov-ai.gitbook.io/axicov-docs/developer-resources/axicov-cli"}
+                className="w-full h-[40px] py-2 px-3 text-white transition-all rounded-xl flex duration-200 cursor-pointer hover:shadow-lg hover:shadow-red-500/25  hover:text-[#DDDDDD] border-red-900 border-2 justify-start items-center bg-transparent"
                 style={{
                   background:
                     "linear-gradient(360deg, #BC113B -57.81%, rgba(86, 8, 27, 0) 100%)",
@@ -242,7 +243,7 @@ export function SidebarComponent({
               >
                 <DiamondPlus className="w-4 h-4" />
                 {open && <span className="ml-2">Add workflow</span>}
-              </Button>
+              </Link>
             </div>
             {/* Main Nav */}
             <div className="p-4 border-b">

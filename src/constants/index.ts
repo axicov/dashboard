@@ -43,25 +43,25 @@ export const sidebarLinks: SidebarLink[] = [
   {
     name: "My Agents",
     icon: "Bot",
-    href: "/agents",
+    href: "#",//"/agents",
     label: "Coming Soon",
   },
   {
     name: "Workflows",
     icon: "Workflow",
-    href: "https://youtu.be/dQw4w9WgXcQ?si=_uPPGO7sZ_F2UXfE",
+    href: "#",//"https://youtu.be/dQw4w9WgXcQ?si=_uPPGO7sZ_F2UXfE",
     label: "Coming Soon",
   },
   {
     name: "ANS",
     icon: "ScrollText",
-    href: "https://youtu.be/dQw4w9WgXcQ?si=_uPPGO7sZ_F2UXfE",
+    href: "#",//"https://youtu.be/dQw4w9WgXcQ?si=_uPPGO7sZ_F2UXfE",
     label: "Coming Soon",
   },
   {
     name: "Stake",
     icon: "Settings",
-    href: "https://youtu.be/dQw4w9WgXcQ?si=_uPPGO7sZ_F2UXfE",
+    href: "#",//"https://youtu.be/dQw4w9WgXcQ?si=_uPPGO7sZ_F2UXfE",
     label: "Coming Soon",
   },
 ];
