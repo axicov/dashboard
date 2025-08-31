@@ -147,7 +147,7 @@ export default function Dashboard() {
                     <h1 className="text-xl font-bold text-white/90">
                       AI Agents
                     </h1>
-                    <div className="flex items-center space-x-2 text-[#DADADD]">
+                    {/* <div className="flex items-center space-x-2 text-[#DADADD]">
                       <div className="flex items-center justify-between bg-[#202021] border min-w-[200px] px-3 py-1 h-6 rounded-4xl">
                         <div className="flex items-center gap-2">
                           <ArrowUpWideNarrow className="w-4 h-4" />
@@ -162,7 +162,7 @@ export default function Dashboard() {
                       >
                         <SlidersHorizontal className="w-4 h-4" />
                       </Button>
-                    </div>
+                    </div> */}
                   </div>
 
                   {agentData && agentData.length > 0 ? (
@@ -254,7 +254,8 @@ export default function Dashboard() {
                       <p className="text-white/60 text-lg">
                         No new workflows are deployed yet
                       </p>
-                      <Button
+                      <Link
+                        href={"https://axicov-ai.gitbook.io/axicov-docs/developer-resources/axicov-cli"}
                         className="flex cursor-pointer items-center text-white border-2 border-red-900 justify-center gap-3 px-4 p-2 rounded-lg transition-all duration-200 hover:scale-105 hover:shadow-lg hover:shadow-red-500/25"
                         // onClick={() => {
                         //   showDialog({
@@ -271,7 +272,7 @@ export default function Dashboard() {
                       >
                         <DiamondPlus className="text-white h-4 aspect-square" />
                         <p>Create Workflow</p>
-                      </Button>
+                      </Link>
                     </div>
                   )}
                 </ScrollArea>
@@ -296,13 +297,13 @@ export default function Dashboard() {
                   </div>
                   <div className="flex items-center justify-between px-5 pt-3">
                     <h2 className="text-xl font-bold">Agent Center</h2>
-                    <div className="flex items-center justify-between text-sm text-gray-400  bg-[#202020] border rounded-2xl px-3 py-1 w-30 h-5">
+                    {/* <div className="flex items-center justify-between text-sm text-gray-400  bg-[#202020] border rounded-2xl px-3 py-1 w-30 h-5">
                       <div className="flex gap-2">
                         <CalendarRange className="w-4 h-4" />
                         <span className="text-xs">30 days</span>
                       </div>
                       <ChevronDown className="w-4 h-4" />
-                    </div>
+                    </div> */}
                   </div>
                   <div className="px-2 border rounded-2xl m-4 bg-[#29292961] backdrop-blur-3xl">
                     <div className="flex items-center text-white p-2 gap-2 h-16">
