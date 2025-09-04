@@ -15,6 +15,8 @@ import {
   FileTerminal,
   PlusCircle,
   KeyRound,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -36,6 +38,7 @@ const Playground = ({ data: model }: { data: ModelType }) => {
   const [selectedApiKey, setSelectedApiKey] = useState<string>("");
   const [logContent, setLogContent] = useState<string[]>([]);
   const [deploymentId, setDeploymentId] = useState<string | null>(null);
+  const [visibility, setVisibility] = useState<boolean[]>([]);
   const [isDeployed, setIsDeployed] = useState<boolean>(!!model.userDeployment);
   const [deploymentEnvVars, setDeploymentEnvVars] = useState<
     { key: string; value: string }[]
@@ -61,6 +64,7 @@ const Playground = ({ data: model }: { data: ModelType }) => {
 
     if (modelEnvPairs.length > 0) {
       setEnvPairs(modelEnvPairs);
+      setVisibility(new Array(modelEnvPairs.length).fill(true));
     }
   }, [model.environmentVars]);
 
@@ -101,6 +105,7 @@ const Playground = ({ data: model }: { data: ModelType }) => {
     if (isDeployed && deploymentEnvVars.length > 0) {
       // Use deployment env vars (read-only)
       setEnvPairs(deploymentEnvVars);
+      setVisibility(new Array(deploymentEnvVars.length).fill(true));
     } else if (model.environmentVars) {
       // Use model env vars (editable)
       const modelEnvPairs = model.environmentVars.map((key) => ({
@@ -108,6 +113,7 @@ const Playground = ({ data: model }: { data: ModelType }) => {
         value: "",
       }));
       setEnvPairs(modelEnvPairs);
+      setVisibility(new Array(modelEnvPairs.length).fill(true));
     }
   }, [model.environmentVars, isDeployed, deploymentEnvVars]);
 
@@ -141,6 +147,7 @@ const Playground = ({ data: model }: { data: ModelType }) => {
 
   const validateForm = (): boolean => {
     // Check required params
+
     for (const [key, config] of Object.entries(params)) {
       if (config.required && !paramValues[key]?.trim()) {
         addLog(`Missing required parameter: ${key}`);
@@ -159,9 +166,11 @@ const Playground = ({ data: model }: { data: ModelType }) => {
 
   const isFormValid = useMemo(() => {
     // Check required params
-    for (const [key, config] of Object.entries(params)) {
-      if (config.required && !paramValues[key]?.trim()) return;
-      false;
+    if (isDeployed) {
+      for (const [key, config] of Object.entries(params)) {
+        if (config.required && !paramValues[key]?.trim()) return;
+        false;
+      }
     }
 
     // Check API key selection
@@ -186,7 +195,7 @@ const Playground = ({ data: model }: { data: ModelType }) => {
   ]);
 
   const deployWorkflow = async (): Promise<string> => {
-    addLog("reating deployment in isolated space...");
+    addLog("Creating deployment in isolated space...");
 
     return new Promise((resolve, reject) => {
       const timestamp = Date.now();
@@ -240,6 +249,12 @@ const Playground = ({ data: model }: { data: ModelType }) => {
     const newPairs = [...envPairs];
     newPairs[index][field] = value;
     setEnvPairs(newPairs);
+  };
+
+  const toggleVisibility = (index: number) => {
+    const newVisibility = [...visibility];
+    newVisibility[index] = !newVisibility[index];
+    setVisibility(newVisibility);
   };
 
   const handleSave = async () => {
@@ -331,17 +346,31 @@ const Playground = ({ data: model }: { data: ModelType }) => {
                           {pair.key}
                         </div>
                       </div>
-                      <Input
-                        placeholder="Value"
-                        value={pair.value}
-                        onChange={(e) =>
-                          updateEnvPair(index, "value", e.target.value)
-                        }
-                        className="!bg-transparent w-full text-white 
-  placeholder-gray-400 border h-8"
-                        disabled={isDeployed} // Disable if already deployed
-                        readOnly={isDeployed}
-                      />
+                      <div className="relative">
+                        <Input
+                          placeholder="Value"
+                          type={visibility[index] ? "password" : "text"}
+                          value={pair.value}
+                          onChange={(e) =>
+                            updateEnvPair(index, "value", e.target.value)
+                          }
+                          className="!bg-transparent w-full text-white 
+    placeholder-gray-400 border h-8 pr-10"
+                          disabled={isDeployed} // Disable if already deployed
+                          readOnly={isDeployed}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => toggleVisibility(index)}
+                          className="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white"
+                        >
+                          {visibility[index] ? (
+                            <EyeOff size={16} />
+                          ) : (
+                            <Eye size={16} />
+                          )}
+                        </button>
+                      </div>
                     </>
                   )}
                 </div>
@@ -435,7 +464,9 @@ const Playground = ({ data: model }: { data: ModelType }) => {
             </div>
           ) : (
             <div className="text-md text-green-300">
-              <pre className="whitespace-pre-wrap break-words overflow-wrap-anywhere">{JSON.stringify(JSON.parse(executionContent), null, 2)}</pre>
+              <pre className="whitespace-pre-wrap break-words overflow-wrap-anywhere">
+                {JSON.stringify(JSON.parse(executionContent), null, 2)}
+              </pre>
             </div>
           )}
         </section>

@@ -183,7 +183,10 @@ export default function Dashboard() {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: model.id * 0.1 }}
                           >
-                            <Link href={`/agent/${model.id}`} className="w-[30vw]">
+                            <Link
+                              href={`/agent/${model.id}`}
+                              className="w-[30vw]"
+                            >
                               <Card className="bg-[#29292961] w-full flex flex-col justify-between h-full">
                                 <CardHeader className="flex flex-col gap-4">
                                   <div className="flex items-center justify-between h-8 w-full">
@@ -214,22 +217,30 @@ export default function Dashboard() {
                                   <div className="flex flex-wrap gap-2 py-2">
                                     {model.tags &&
                                       (() => {
-                                        const tags = JSON.parse(model.tags as string);
+                                        const tags = JSON.parse(
+                                          model.tags as string
+                                        );
                                         const maxTag = 5;
-                                        const visibleTags = tags.slice(0, maxTag);
-                                        const remainingCount = tags.length - maxTag;
-                                        
+                                        const visibleTags = tags.slice(
+                                          0,
+                                          maxTag
+                                        );
+                                        const remainingCount =
+                                          tags.length - maxTag;
+
                                         return (
                                           <>
-                                            {visibleTags.map((tag: string, index: number) => (
-                                              <Badge
-                                                key={index}
-                                                variant="secondary"
-                                                className="text-xs bg-[#3A2128] text-[#FF3E6E] rounded-full"
-                                              >
-                                                {tag.trim()}
-                                              </Badge>
-                                            ))}
+                                            {visibleTags.map(
+                                              (tag: string, index: number) => (
+                                                <Badge
+                                                  key={index}
+                                                  variant="secondary"
+                                                  className="text-xs bg-[#3A2128] text-[#FF3E6E] rounded-full"
+                                                >
+                                                  {tag.trim()}
+                                                </Badge>
+                                              )
+                                            )}
                                             {remainingCount > 0 && (
                                               <Badge
                                                 variant="secondary"
@@ -255,7 +266,9 @@ export default function Dashboard() {
                         No new workflows are deployed yet
                       </p>
                       <Link
-                        href={"https://axicov-ai.gitbook.io/axicov-docs/developer-resources/axicov-cli"}
+                        href={
+                          "https://axicov-ai.gitbook.io/axicov-docs/developer-resources/axicov-cli"
+                        }
                         className="flex cursor-pointer items-center text-white border-2 border-red-900 justify-center gap-3 px-4 p-2 rounded-lg transition-all duration-200 hover:scale-105 hover:shadow-lg hover:shadow-red-500/25"
                         // onClick={() => {
                         //   showDialog({
@@ -341,7 +354,10 @@ export default function Dashboard() {
                           </div>
                         ) : (
                           deployedAgents.map((agent, index) => (
-                            <Link key={agent.id} href={`/agent/${agent.id}`}>
+                            <Link
+                              key={agent.workflowId}
+                              href={`/agent/${agent.workflowId}`}
+                            >
                               <motion.div
                                 initial={{ opacity: 0, x: 20 }}
                                 animate={{ opacity: 1, x: 0 }}
