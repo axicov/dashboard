@@ -49,7 +49,6 @@ const Playground = ({ data: model }: { data: ModelType }) => {
   const { signMessageAsync } = useSignMessage();
 
   const { loading, setLoading } = useUI();
-  
 
   // Helper function for API key display formatting
   const formatApiKeyDisplay = (key: string): string => {
@@ -148,6 +147,7 @@ const Playground = ({ data: model }: { data: ModelType }) => {
 
   const validateForm = (): boolean => {
     // Check required params
+
     for (const [key, config] of Object.entries(params)) {
       if (config.required && !paramValues[key]?.trim()) {
         addLog(`Missing required parameter: ${key}`);
@@ -166,9 +166,11 @@ const Playground = ({ data: model }: { data: ModelType }) => {
 
   const isFormValid = useMemo(() => {
     // Check required params
-    for (const [key, config] of Object.entries(params)) {
-      if (config.required && !paramValues[key]?.trim()) return;
-      false;
+    if (isDeployed) {
+      for (const [key, config] of Object.entries(params)) {
+        if (config.required && !paramValues[key]?.trim()) return;
+        false;
+      }
     }
 
     // Check API key selection
@@ -193,7 +195,7 @@ const Playground = ({ data: model }: { data: ModelType }) => {
   ]);
 
   const deployWorkflow = async (): Promise<string> => {
-    addLog("reating deployment in isolated space...");
+    addLog("Creating deployment in isolated space...");
 
     return new Promise((resolve, reject) => {
       const timestamp = Date.now();
@@ -462,7 +464,9 @@ const Playground = ({ data: model }: { data: ModelType }) => {
             </div>
           ) : (
             <div className="text-md text-green-300">
-              <pre className="whitespace-pre-wrap break-words overflow-wrap-anywhere">{JSON.stringify(JSON.parse(executionContent), null, 2)}</pre>
+              <pre className="whitespace-pre-wrap break-words overflow-wrap-anywhere">
+                {JSON.stringify(JSON.parse(executionContent), null, 2)}
+              </pre>
             </div>
           )}
         </section>
