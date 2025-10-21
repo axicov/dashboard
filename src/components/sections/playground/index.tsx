@@ -9,15 +9,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ModelType, Params, UserApiKey } from "@/types/model";
-import {
-  FileQuestionMark,
-  FileTerminal,
-  PlusCircle,
-  KeyRound,
-  Eye,
-  EyeOff,
-} from "lucide-react";
+import { ModelType, Params } from "@/types/model";
+import { FileQuestionMark, KeyRound, Eye, EyeOff } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useDialog } from "@/components/providers/dialog-provider";
@@ -29,7 +22,7 @@ import { useUI } from "@/components/providers/ui-provider";
 
 const Playground = ({ data: model }: { data: ModelType }) => {
   const [envPairs, setEnvPairs] = useState<{ key: string; value: string }[]>(
-    []
+    [],
   );
   const [paramValues, setParamValues] = useState<Record<string, string>>({});
   const [executionContent, setExecutionContent] = useState("");
@@ -133,13 +126,13 @@ const Playground = ({ data: model }: { data: ModelType }) => {
         paramValues,
         {
           headers: { Authorization: `Bearer ${selectedApiKey}` },
-        }
+        },
       );
       addLog("Request handled successfully");
       setExecutionContent(JSON.stringify(response.data.data, null, 2));
     } catch (error: any) {
       addLog(
-        `Execution failed: ${error.response?.data?.message || error.message}`
+        `Execution failed: ${error.response?.data?.message || error.message}`,
       );
       throw error;
     }
@@ -244,7 +237,7 @@ const Playground = ({ data: model }: { data: ModelType }) => {
   const updateEnvPair = (
     index: number,
     field: "key" | "value",
-    value: string
+    value: string,
   ) => {
     const newPairs = [...envPairs];
     newPairs[index][field] = value;

@@ -72,7 +72,7 @@ const ApiKeys = () => {
           },
         });
 
-        console.log(data.data);
+        // console.log(data.data);
         setApiKeyData(data.data);
         hideDialog();
       } else {

@@ -3,24 +3,18 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Star,
-  ChevronDown,
   X,
   Bot,
   Terminal,
   RadioTower,
   Clock,
-  SlidersHorizontal,
-  ArrowUpWideNarrow,
   SquareDashedKanban,
-  CalendarRange,
   DiamondPlus,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { formatStarred } from "@/lib/utils";
 import Link from "next/link";
 import api from "@/utils/api";
 import { useAppKitAccount } from "@reown/appkit/react";
@@ -58,7 +52,7 @@ export default function Dashboard() {
         },
       });
 
-      console.log(data);
+      // console.log(data);
 
       if (data.success) {
         setAgentData(data.data.workflows);
@@ -92,7 +86,7 @@ export default function Dashboard() {
   };
 
   useEffect(() => {
-    console.log(address);
+    // console.log(address);
     if (address) {
       fetchModels();
       fetchDeployedAgents();

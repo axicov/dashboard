@@ -1,15 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Globe, Star } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { formatStarred } from "@/lib/utils";
 import { ReadmeSection } from "@/components/sections/readme-section";
 import { ReleasesSection } from "@/components/sections/releases-section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import { FaXTwitter } from "react-icons/fa6";
 import { useAppKitAccount } from "@reown/appkit/react";
 import { useRouter } from "next/navigation";
 import api from "@/utils/api";
@@ -17,12 +13,24 @@ import Image from "next/image";
 import { ScrollArea } from "../ui/scroll-area";
 import { ModelType } from "@/types/model";
 import Playground from "./playground";
+import { Copy, Check } from "lucide-react";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 const AgentData = ({ id }: { id: string }) => {
   const { address } = useAppKitAccount();
   const router = useRouter();
   const [agentData, setAgentData] = useState<ModelType>();
   const [loading, setLoading] = useState<boolean>(true);
+  const [copied, setCopied] = useState<boolean>(false);
 
   const fetchData = async () => {
     setLoading(true);
@@ -36,7 +44,7 @@ const AgentData = ({ id }: { id: string }) => {
         },
       });
 
-      console.log(data);
+      // console.log(data);
 
       if (data.success) {
         setAgentData(data.data);
@@ -61,6 +69,21 @@ const AgentData = ({ id }: { id: string }) => {
   useEffect(() => {
     console.log(agentData);
   }, [agentData]);
+
+  const handleCopyUrl = async () => {
+    const fullUrl = `${agentData?.userDeployment?.url}/start`;
+    if (fullUrl) {
+      await navigator.clipboard.writeText(fullUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  const truncateUrl = (url: string, maxLength: number = 40) => {
+    if (!url || url.length <= maxLength) return url;
+    const halfLength = Math.floor(maxLength / 2);
+    return `${url.slice(0, halfLength)}...${url.slice(-halfLength)}`;
+  };
 
   return (
     <>
@@ -124,17 +147,60 @@ const AgentData = ({ id }: { id: string }) => {
                 {/* <Button className="bg-transparent border text-xs gap-2 text-white">
                   <Star /> <span className="text-xs font-inter">Star</span>
                 </Button> */}
-                <Button
-                  className="text-white aspect-[73/16]"
-                  style={{
-                    backgroundImage: "url('/apiButtom.svg')",
-                    backgroundColor: "transparent",
-                    backgroundSize: "cover",
-                    backgroundPosition: "center center",
-                  }}
-                >
-                  Run as API →
-                </Button>
+                <Dialog>
+                  <form>
+                    <DialogTrigger asChild>
+                      <Button
+                        className="text-white aspect-[73/16]"
+                        style={{
+                          backgroundImage: "url('/apiButtom.svg')",
+                          backgroundColor: "transparent",
+                          backgroundSize: "cover",
+                          backgroundPosition: "center center",
+                        }}
+                      >
+                        Run as API →
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="sm:max-w-[550px]">
+                      <DialogHeader>
+                        <DialogTitle>API Endpoint</DialogTitle>
+                        <DialogDescription>
+                          Use this URL to access your agent via API. Copy the
+                          endpoint below to integrate it into your application.
+                        </DialogDescription>
+                      </DialogHeader>
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium text-muted-foreground">
+                          API URL
+                        </label>
+                        <div className="flex items-center gap-2">
+                          <div className="flex-1 bg-secondary/50 border rounded-md px-3 py-2 font-mono text-sm">
+                            {truncateUrl(`${agentData?.userDeployment?.url}/start`)}
+                          </div>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon"
+                            onClick={handleCopyUrl}
+                            className="shrink-0"
+                          >
+                            {copied ? (
+                              <Check className="h-4 w-4 text-green-500" />
+                            ) : (
+                              <Copy className="h-4 w-4" />
+                            )}
+                          </Button>
+                        </div>
+                      </div>
+                      <DialogFooter>
+                        <DialogClose asChild>
+                          <Button variant="outline">Close</Button>
+                        </DialogClose>
+                      </DialogFooter>
+                    </DialogContent>
+                  </form>
+                </Dialog>
               </div>
             </div>
             {/* Tabs */}
@@ -156,7 +222,10 @@ const AgentData = ({ id }: { id: string }) => {
                 )}
               </TabsContent>
 
-              <TabsContent value="playground" className="pt-6 border-t bg-transparent">
+              <TabsContent
+                value="playground"
+                className="pt-6 border-t bg-transparent"
+              >
                 {/* Playground */}
                 {agentData && (
                   <div className="flex w-full justify-evenly gap-6">
