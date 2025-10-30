@@ -14,7 +14,7 @@ export function DevHeader() {
             <Link href={"/"}>
               <div className="flex items-center gap-2.5">
                 <Image
-                  src={"/logo.svg"}
+                  src={"/Large-logo.svg"}
                   alt="Logo"
                   width={25}
                   height={25}

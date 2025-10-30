@@ -93,7 +93,7 @@ function SidebarLinkItem({
             opacity: animate[0] ? (open ? 1 : 0) : 1,
           }}
           className={cn(
-            "text-neutral-700 w-full flex justify-between text-sm group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre !p-0 !m-0",
+            "text-neutral-700 w-full flex justify-between font-poppins text-sm group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre !p-0 !m-0",
             isActive
               ? "dark:text-white"
               : "text-white/50 dark:group-hover/sidebar:text-white"
@@ -297,7 +297,7 @@ export const Logo = () => {
       className="relative z-20 flex items-center space-x-2 py-1 text-sm text-black h-16 border-b px-4"
     >
       <Image
-        src={"/logo.svg"}
+        src={"/Large-logo.svg"}
         alt="Logo"
         width={24}
         height={24}
@@ -306,7 +306,7 @@ export const Logo = () => {
       <motion.span
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="text-xl font-bold text-white"
+        className="text-xl font-light font-poppins text-white"
       >
         Axicov
       </motion.span>
@@ -320,7 +320,7 @@ export const LogoIcon = () => {
       className="relative z-20 flex items-center space-x-2 py-1 text-sm  h-16 border-b px-4 font-normal text-black"
     >
       <Image
-        src={"/logo.svg"}
+        src={"/Large-logo.svg"}
         alt="Logo"
         width={24}
         height={24}

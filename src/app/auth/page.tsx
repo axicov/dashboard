@@ -23,7 +23,7 @@ export default function RegisterPage() {
               style={{ gap: "clamp(1rem, 2.5vh, 2rem)" }}
             >
               <Image
-                src="/Vector.svg"
+                src="/Large-logo.svg"
                 alt="Vector"
                 height={64}
                 width={64}
@@ -34,7 +34,7 @@ export default function RegisterPage() {
               />
               <h1 className="text-center">
                 <p
-                  className="text-white font-bold"
+                  className="text-white font-light font-poppins"
                   style={{ fontSize: "clamp(1.5rem, 2.1vw, 2.25rem)" }}
                 >
                   Axicov

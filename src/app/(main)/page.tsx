@@ -184,7 +184,7 @@ export default function Dashboard() {
                               <Card className="bg-[#29292961] w-full flex flex-col justify-between h-full">
                                 <CardHeader className="flex flex-col gap-4">
                                   <div className="flex items-center justify-between h-8 w-full">
-                                    <h3 className="text-2xl pr-4 font-poppins font-bold text-white truncate">
+                                    <h3 className="text-2xl pr-4 font-poppins font-light text-white truncate">
                                       {model.name}
                                     </h3>
 
